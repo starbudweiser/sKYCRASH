@@ -449,23 +449,52 @@ public enum Audit {
     // MARK: papyrus
 
     static let PAPY_ERR_RE = Rx(#"\berror:\s*(.*)"#, i: true)
+    static let PAPY_TIME_RE = Rx(#"^\[[^\]]*\]\s*"#)
     static let PSC_RE = Rx(#"([A-Za-z0-9_]+)\.psc"#, i: true)
     static let STORE_RE = Rx(#"Cannot open store for class "([^"]+)""#, i: true)
     static let BIND_RE = Rx(#"Script (\S+) cannot be bound to"#, i: true)
     static let NATIVE_RE = Rx(#"Native function (\S+) in (?:empty )?state could find no matching function(?: on linked type (\w+))?"#, i: true)
     static let PAPY_NUM_RE = Rx(#"0x[0-9a-f]+|\d+"#)
     static let PAPY_STACK_RE = Rx(#"dumping stack|stack overflow|suspended stack"#, i: true)
+    /// Cadre de pile : « [alias … ].Script.Fonction() - "Script.psc" Line 25 » (les cadres « <native> » sont ignorés).
+    static let FRAME_RE = Rx(#"\.(\w+)\(\) - "(\w+)\.psc" Line (\d+|\?)"#, i: true)
+    static let MISMATCH_RE = Rx(#"Unable to bind script (\w+) \("#, i: true)
 
     static func auditPapyrus(_ path: String, _ lines: [String], _ report: AuditReport, _ scores: Scores) {
         let src = PyFS.basename(path)
         var msgs = Counter(), scripts = Counter(), missing = Counter()
-        var unbound = Counter(), nativeUnbound = Counter(), nativeTypes = Counter()
+        var unbound = Counter(), nativeUnbound = Counter(), nativeTypes = Counter(), mismatch = Counter()
+        var nativeFns: [String: [String]] = [:], citeLines: [String: [String]] = [:]
+        var stackCount = Counter(), stackFns: [String: [String]] = [:]
+        func cite(_ name: String, _ line: String) {
+            let k = name.lowercased(), t = PAPY_TIME_RE.sub("", line).pyStrip.pyPrefix(220)
+            if (citeLines[k]?.count ?? 0) < 3, citeLines[k]?.contains(t) != true { citeLines[k, default: []].append(t) }
+        }
         for (i, l) in lines.enumerated() {
-            if let mc = STORE_RE.search(l) { missing[mc.group(1)!] += 1 }
-            if let mb = BIND_RE.search(l) { unbound[mb.group(1)!] += 1 }
+            if let mc = STORE_RE.search(l) { missing[mc.group(1)!] += 1; cite(mc.group(1)!, l) }
+            if let mb = BIND_RE.search(l) { unbound[mb.group(1)!] += 1; cite(mb.group(1)!, l) }
+            if let mm = MISMATCH_RE.search(l) { mismatch[mm.group(1)!] += 1; cite(mm.group(1)!, l) }
             if let mn = NATIVE_RE.search(l) {
                 nativeUnbound[mn.group(1)!] += 1
-                if let t = mn.group(2) { nativeTypes[t] += 1 }
+                if let t = mn.group(2) {
+                    nativeTypes[t] += 1
+                    if !(nativeFns[t.lowercased()] ?? []).contains(mn.group(1)!) { nativeFns[t.lowercased(), default: []].append(mn.group(1)!) }
+                    cite(t, l)
+                }
+            }
+            // Pile d'appels sous une erreur : le premier cadre non natif est le script fautif.
+            if PAPY_ERR_RE.test(l), i + 1 < lines.count, lines[i + 1].pyStrip.lowercased().hasPrefix("stack:") {
+                var first = true
+                for f in lines[(i + 2)..<min(i + 14, lines.count)] {
+                    guard let mf = FRAME_RE.search(f) else { if !f.hasPrefix("\t") && !f.hasPrefix(" ") { break } else { continue } }
+                    let script = mf.group(2)!, fn = mf.group(1)!, k = script.lowercased()
+                    if !(stackFns[k] ?? []).contains(fn) { stackFns[k, default: []].append(fn) }
+                    if first {
+                        stackCount[script] += 1
+                        cite(script, l + "\n  → " + fn + "() · Line " + mf.group(3)!)
+                        first = false
+                    }
+                }
             }
             guard let m = PAPY_ERR_RE.search(l) else { continue }
             let msg = PAPY_NUM_RE.sub("#", m.group(1)!).pyStrip.pyPrefix(140)
@@ -529,15 +558,24 @@ public enum Audit {
                 }
             }
         }
-        func want(_ name: String, _ kind: ScriptQuery.Kind) {
-            if !report.extras.scriptQueries.contains(where: { $0.name.lowercased() == name.lowercased() }) {
-                report.extras.scriptQueries.append(ScriptQuery(name: name, kind: kind))
+        func want(_ name: String, _ kind: ScriptQuery.Kind, _ n: Int) {
+            let k = name.lowercased()
+            let fns = (stackFns[k] ?? []) + (kind == .nativeType ? nativeFns[k] ?? [] : [])
+            if let i = report.extras.scriptQueries.firstIndex(where: { $0.name.lowercased() == k }) {
+                var q = report.extras.scriptQueries[i]
+                for f in fns where !q.functions.contains(f) { q.functions.append(f) }
+                for c in citeLines[k] ?? [] where q.logLines.count < 3 && !q.logLines.contains(c) { q.logLines.append(c) }
+                report.extras.scriptQueries[i] = q  // compte de la première raison seulement (pas de double compte)
+            } else {
+                report.extras.scriptQueries.append(ScriptQuery(name: name, kind: kind, functions: fns, logLines: citeLines[k] ?? [], count: n))
             }
         }
-        for (k, _) in missing.items.prefix(15) { want(k, .missing) }
-        for (k, _) in unbound.items.prefix(10) { want(k, .unbound) }
-        for (k, _) in nativeTypes.items.prefix(5) { want(k, .nativeType) }
-        for (k, _) in scripts.mostCommon(5) { want(k, .spam) }
+        for (k, v) in missing.items.prefix(15) { want(k, .missing, v) }
+        for (k, v) in unbound.items.prefix(10) { want(k, .unbound, v) }
+        for (k, v) in mismatch.items.prefix(10) { want(k, .mismatch, v) }
+        for (k, v) in nativeTypes.items.prefix(5) { want(k, .nativeType, v) }
+        for (k, v) in stackCount.mostCommon(8) { want(k, .stack, v) }
+        for (k, v) in scripts.mostCommon(5) { want(k, .spam, v) }
         var extra = missing.items.prefix(15).map { L("script introuvable : {k} ({v}×)", ["k": $0.0, "v": $0.1]) }
         extra += unbound.items.prefix(10).map { L("script non lié : {k} ({v}×)", ["k": $0.0, "v": $0.1]) }
         extra += nativeUnbound.keys.prefix(10).map { L("fonction native non liée : {k}", ["k": $0]) }
@@ -584,6 +622,9 @@ public enum Audit {
             lines.append(line)
             if q.kind == .missing || q.kind == .unbound {
                 notes.append(L("{s} est présent alors que le log le dit introuvable ou non lié : archive non chargée (plugin absent ou désactivé) ou mod ajouté depuis.", ["s": file]))
+            }
+            if q.kind == .mismatch {
+                notes.append(L("{s} existe, mais il ne dérive pas du type de l'objet auquel un plugin l'attache : plugin et scripts viennent de versions différentes du mod.", ["s": file]))
             }
             if q.kind == .nativeType, ps.contains(where: { !$0.mod.isEmpty }) {
                 notes.append(L("{s} est remplacé par un mod alors que ses fonctions natives ne sont pas liées : ce script attend un plugin SKSE absent ou d'une autre version.", ["s": file]))
@@ -688,6 +729,7 @@ public enum Audit {
         }
         if !gdir.isEmpty { Compat.auditInstall(gdir, report, scores) }
         let scriptIndex = auditScriptOrigins(gdir, report)
+        report.extras.scriptIndex = scriptIndex
 
         do {
             try Insights.analyse(report, scores, entries, gdir)

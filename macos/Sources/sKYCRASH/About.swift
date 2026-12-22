@@ -61,6 +61,7 @@ enum About {
             label(L("Analyse les logs de plantage de Skyrim SE/AE (Crash Logger, SKSE, Papyrus), classe les suspects, recoupe avec l’installation et la sauvegarde, et propose un assistant IA.")),
             label("Starbudweiser & Claude Code (Anthropic)", bold: true),
             label(L("Licence MIT. © 2026 Starbudweiser.")),
+            label(L("Lecture des scripts Papyrus : pex, de cecell (licence GPL-3.0), outil facultatif téléchargé à part et lancé comme un programme séparé."), secondary: true),
             label(L("Fourni en l'état, sans garantie d'aucune sorte."), secondary: true),
         ]
         let stack = NSStackView(views: views)

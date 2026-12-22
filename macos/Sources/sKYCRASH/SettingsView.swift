@@ -6,7 +6,6 @@ import SwiftUI
 
 struct SettingsView: View {
     @Bindable var model: AppModel
-    @Environment(\.dismiss) private var dismiss
 
     enum Tab: CaseIterable { case general, folders, ai, knowledge }
     @State private var tab: Tab
@@ -48,10 +47,9 @@ struct SettingsView: View {
 
     var body: some View {
         VStack(spacing: Socle.M.space3) {
-            Text(L("Réglages")).socle(Socle.T.heading).foregroundStyle(Socle.C.textStrong).frame(maxWidth: .infinity, alignment: .leading)
-            SocleSegmented(options: Tab.allCases, selection: tab, label: title, tone: { _ in .strong }) { tab = $0 }
+            Text(L("Réglages")).font(.system(size: 19, weight: .bold)).foregroundStyle(Socle.C.textStrong).frame(maxWidth: .infinity, alignment: .leading)
+            ShadexSwitch(options: Tab.allCases.map { ($0, title($0)) }, selection: $tab)
                 .frame(maxWidth: .infinity, alignment: .leading)
-            Divider().overlay(Socle.C.border)
             ScrollView {
                 Group {
                     switch tab {
@@ -68,13 +66,11 @@ struct SettingsView: View {
                 .help(status)
             HStack(spacing: Socle.M.space3) {
                 Spacer()
-                Button(L("Annuler")) { dismiss() }.buttonStyle(SocleButtonStyle(.secondary)).fixedSize()
-                Button(L("OK")) { apply() }.buttonStyle(SocleButtonStyle(.action)).fixedSize().keyboardShortcut(.defaultAction)
+                Button(L("Annuler")) { model.showSettings = false }.buttonStyle(ShadexButtonStyle()).fixedSize()
+                Button(L("OK")) { apply() }.buttonStyle(ShadexButtonStyle(.primary)).fixedSize().keyboardShortcut(.defaultAction)
             }
         }
-        .padding(Socle.M.space5)
-        .frame(width: 680, height: 700)
-        .background(Socle.C.bg)
+        .frame(height: 620)
         .onAppear {
             guard !loaded else { return }
             loaded = true
@@ -104,12 +100,27 @@ struct SettingsView: View {
             row(L("Dossier du jeu")) {
                 HStack(spacing: Socle.M.space2) {
                     TextField(L("Auto (CrossOver) — ou dossier contenant SkyrimSE.exe"), text: text("game_dir")).socleField()
-                    Button(L("Choisir…")) { pickGameDir() }.buttonStyle(SocleButtonStyle(.secondary)).fixedSize()
+                    Button(L("Choisir…")) { pickGameDir() }.buttonStyle(ShadexButtonStyle()).fixedSize()
                 }
             }
             row(L("Surveillance")) {
                 Toggle(L("Surveiller les dossiers : nouveau crash = notification + audit automatique"), isOn: flag("auto_watch"))
                     .toggleStyle(.checkbox)
+            }
+            row(L("Outils facultatifs")) {
+                ShadexGroup {
+                    ShadexRow(title: model.pexInstalled ? L("pex {v} · scripts Papyrus", ["v": PexTool.version]) : L("pex · scripts Papyrus"),
+                              detail: L("Source et audit des scripts cités. Auteur : cecell, licence GPL-3.0. Empreinte vérifiée au téléchargement."),
+                              last: true) {
+                        if model.pexInstalled {
+                            Button(L("Retirer")) { model.removePex() }.buttonStyle(ShadexButtonStyle())
+                        } else if model.pexProgress != nil {
+                            ProgressView(value: model.pexProgress ?? 0).progressViewStyle(.linear).tint(Socle.C.action).frame(width: 92)
+                        } else {
+                            Button(L("Télécharger")) { model.installPex() }.buttonStyle(ShadexButtonStyle())
+                        }
+                    }
+                }
             }
             row(L("Échange avec mORTEX")) {
                 Toggle(L("Exporter les analyses pour mORTEX (fichier crash_events.jsonl, sans chemin personnel)"), isOn: flag("export_events"))
@@ -125,8 +136,8 @@ struct SettingsView: View {
             ForEach(folders.indices, id: \.self) { g in
                 folderList(g)
                 HStack(spacing: Socle.M.space3) {
-                    Button(L("Ajouter…")) { addFolder(g) }.buttonStyle(SocleButtonStyle(.secondary)).fixedSize()
-                    Button(L("Retirer")) { removeFolder(g) }.buttonStyle(SocleButtonStyle(.secondary)).fixedSize().disabled(selectedFolder == nil)
+                    Button(L("Ajouter…")) { addFolder(g) }.buttonStyle(ShadexButtonStyle()).fixedSize()
+                    Button(L("Retirer")) { removeFolder(g) }.buttonStyle(ShadexButtonStyle()).fixedSize().disabled(selectedFolder == nil)
                     Spacer()
                 }
             }
@@ -161,7 +172,7 @@ struct SettingsView: View {
             row(L("Modèle Gemini")) {
                 HStack(spacing: Socle.M.space2) {
                     ModelField(text: text("gemini_model"), models: geminiModels)
-                    Button(L("Actualiser")) { refreshGemini() }.buttonStyle(SocleButtonStyle(.secondary)).fixedSize().disabled(busy)
+                    Button(L("Actualiser")) { refreshGemini() }.buttonStyle(ShadexButtonStyle()).fixedSize().disabled(busy)
                 }
             }
             row(L("Clé API Gemini")) {
@@ -171,14 +182,14 @@ struct SettingsView: View {
             row(L("Modèle Ollama")) {
                 HStack(spacing: Socle.M.space2) {
                     ModelField(text: text("ollama_model"), models: ollamaModels)
-                    Button(L("Actualiser")) { refreshOllama() }.buttonStyle(SocleButtonStyle(.secondary)).fixedSize().disabled(busy)
+                    Button(L("Actualiser")) { refreshOllama() }.buttonStyle(ShadexButtonStyle()).fixedSize().disabled(busy)
                 }
             }
             row(L("Clé Jev (vérification)")) {
                 HStack(spacing: Socle.M.space2) {
                     SecureField(JevClient.hasKey() ? L("(clé enregistrée)") : L("Facultatif : clé TypeSafe"), text: $jevKey).socleField()
                     Button(L("Voir le solde ↗")) { NSWorkspace.shared.open(URL(string: JevClient.CONSOLE_URL)!) }
-                        .buttonStyle(SocleButtonStyle(.secondary)).fixedSize()
+                        .buttonStyle(ShadexButtonStyle()).fixedSize()
                 }
             }
             row("") {
@@ -208,7 +219,7 @@ struct SettingsView: View {
             row(L("Veille")) {
                 Toggle(L("Veille automatique : mettre à jour la base de connaissances (GitHub, Steam, Reddit, SKSE)"), isOn: flag("auto_knowledge")).toggleStyle(.checkbox)
             }
-            row("") { Button(L("Mettre à jour maintenant")) { refreshKnowledge() }.buttonStyle(SocleButtonStyle(.secondary)).fixedSize().disabled(kbBusy) }
+            row("") { Button(L("Mettre à jour maintenant")) { refreshKnowledge() }.buttonStyle(ShadexButtonStyle()).fixedSize().disabled(kbBusy) }
             if kbBusy, let p = model.kbProgress {
                 row("") {
                     VStack(alignment: .leading, spacing: Socle.M.space2) {
@@ -308,7 +319,7 @@ struct SettingsView: View {
         for k in ["gemini_model", "ollama_url", "ollama_model"] { def(k) }
         new["game_dir"] = (new["game_dir"] ?? "").pyStrip
         model.applySettings(new, folders: folders, geminiKey: geminiKey.pyStrip, jevKey: jevKey.pyStrip)
-        dismiss()
+        model.showSettings = false
     }
 }
 

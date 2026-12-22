@@ -31,10 +31,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         window.isReleasedWhenClosed = false
         window.delegate = self
         window.backgroundColor = NSColor(Socle.C.bg)
+        WindowChrome.apply(window)  // bandeau de 52 px façon sHADEX : boutons de fenêtre dans le bandeau
         window.contentMinSize = NSSize(width: 1100, height: 700)
         let avail = NSScreen.main?.visibleFrame.height ?? 1080
         window.setContentSize(NSSize(width: WINDOW_SIZE.width, height: min(WINDOW_SIZE.height, max(700, avail - 60))))
         window.socleCenter()
+        DispatchQueue.main.async { [self] in WindowChrome.placeButtons(window) }
         model.window = window
         model.start()
 
@@ -49,6 +51,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
+
+    // Boutons de fenêtre replacés dans le bandeau (macOS les remet en place à chacun de ces moments)
+    func windowDidResize(_ notification: Notification) { WindowChrome.placeButtons(window) }
+    func windowDidBecomeKey(_ notification: Notification) { WindowChrome.placeButtons(window) }
+    func windowDidResignKey(_ notification: Notification) { WindowChrome.placeButtons(window) }
+    func windowDidExitFullScreen(_ notification: Notification) { WindowChrome.placeButtons(window) }
 
     // MARK: Menus
 
@@ -132,6 +140,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             for (i, step) in run.components(separatedBy: ";").enumerated() {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 1.5 + Double(i) * 0.8) { [self] in
                     if step == "audit" { model.runAudit() }
+                    else if step == "scripts" { model.view = .scripts }
+                    else if step == "full" { model.sourceFull = true }
+                    else if step == "light" { model.settings["theme"] = "light"; model.applyTheme() }
+                    else if step == "dark" { model.settings["theme"] = "dark"; model.applyTheme() }
+                    else if step.hasPrefix("select:") { model.selectedScript = String(step.dropFirst(7)).lowercased() }
                     else if step == "settings" { model.showSettings = true }
                     else if step == "about" { About.show() }
                     else if step.hasPrefix("export:") { model.exportDiagnostic(to: URL(fileURLWithPath: String(step.dropFirst(7)))) }

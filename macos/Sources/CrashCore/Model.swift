@@ -113,9 +113,20 @@ public struct TimelineEntry {
 }
 
 public struct ScriptQuery: Equatable {
-    public enum Kind: Equatable { case missing, unbound, spam, nativeType }
+    /// missing : « Cannot open store » ; unbound : « cannot be bound » ; spam : script bavard ; nativeType : type des
+    /// natives non liées ; mismatch : « Unable to bind script … base types do not match » ; stack : cité dans une pile.
+    public enum Kind: Equatable { case missing, unbound, spam, nativeType, mismatch, stack }
     public var name: String
     public var kind: Kind
+    /// Fonctions citées par les logs (pile d'appels, natives non liées), dans l'ordre d'apparition.
+    public var functions: [String] = []
+    /// Lignes de log qui citent le script (au plus quelques-unes, déjà raccourcies).
+    public var logLines: [String] = []
+    /// Nombre de citations dans les logs.
+    public var count: Int = 0
+    public init(name: String, kind: Kind, functions: [String] = [], logLines: [String] = [], count: Int = 0) {
+        self.name = name; self.kind = kind; self.functions = functions; self.logLines = logLines; self.count = count
+    }
 }
 
 /// Recoupements gardés pour l'export et le dossier de diagnostic.
@@ -129,6 +140,8 @@ public struct Extras {
     public var gameDirFound: String?
     /// Scripts cités par les logs Papyrus, à rechercher dans le jeu et les mods (cf. ScriptOrigin).
     public var scriptQueries: [ScriptQuery] = []
+    /// Index de provenance des scripts construit pendant l'audit (vide sans dossier du jeu).
+    public var scriptIndex: ScriptOrigin.Index = [:]
     public init() {}
 }
 

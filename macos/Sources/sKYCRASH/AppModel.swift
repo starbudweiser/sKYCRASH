@@ -36,6 +36,23 @@ final class AppModel {
     var reportText = AttributedString()
     var logRows: [LogRow] = []
     var auditReport: AuditReport?
+    /// Le panneau central montre l'audit mis en forme (sinon le texte de l'analyse rapide).
+    var auditShown = false
+
+    // Vues du bandeau
+    enum MainView: Hashable { case report, scripts }
+    var view: MainView = .report
+
+    // Scripts cités (pex, facultatif)
+    var evidence: [ScriptEvidence] = []
+    var evidenceProgress: Double?
+    var selectedScript: String?
+    var sourceFull = false
+    var pexInstalled = PexTool.isInstalled
+    var pexProgress: Double?
+    var pexError = ""
+    var pexOfferDismissed = false
+    private var evidenceGeneration = 0
 
     // Chat IA
     var chat: [ChatEntry] = []
@@ -71,6 +88,7 @@ final class AppModel {
     // MARK: Démarrage
 
     func start() {
+        applyTheme()
         analyzeLogs()
         knownCrashes = crashNames()
         knownLogs = Set(Config.listLogs(allFolders()).map(\.path))
@@ -176,6 +194,7 @@ final class AppModel {
                 guard gen == self.analyzeGeneration else { return }
                 self.reportText = box.value.0
                 self.logRows = box.value.1
+                if self.auditReport == nil { self.auditShown = false }
             }
         }
     }
@@ -190,6 +209,7 @@ final class AppModel {
         }
         auditBusy = true
         reportText = Self.run(L("Audit en cours…"), Socle.C.text)
+        auditShown = false
         let game = gameDir, export = exportEnabled
         Task.detached(priority: .userInitiated) {
             let report = ExportEvents.auditAndExport(files, gameDir: game, enabled: export)
@@ -201,8 +221,10 @@ final class AppModel {
     private func auditDone(_ report: AuditReport) {
         auditBusy = false
         auditReport = report
+        auditShown = true
         reportText = Self.renderAudit(report)
         offerGameDir(report)
+        buildEvidence()
     }
 
     static func renderAudit(_ r: AuditReport) -> AttributedString {
@@ -279,7 +301,9 @@ final class AppModel {
                 await MainActor.run {
                     self.exportBusy = false
                     self.auditReport = box.value
+                    self.auditShown = true
                     self.reportText = Self.renderAudit(box.value)
+                    self.buildEvidence()
                     self.offerGameDir(box.value)
                     if reveal { NSWorkspace.shared.activateFileViewerSelecting([url]) }  // le fichier apparaît sélectionné dans le Finder
                 }
@@ -309,6 +333,7 @@ final class AppModel {
         Task.detached {
             let err = Config.scanForErrors(path)
             await MainActor.run {
+                self.auditShown = false
                 if let err {
                     self.reportText = Self.run("• \(name) : ", Socle.C.text) + Self.run("\(err)\n", Socle.C.danger)
                 } else {
@@ -373,6 +398,99 @@ final class AppModel {
         }
     }
 
+    // MARK: Scripts cités (pex)
+
+    /// Preuves sur les scripts cités par le dernier audit : source et audit par pex s'il est installé, sinon provenance seule.
+    func buildEvidence() {
+        guard let report = auditReport else { evidence = []; return }
+        evidenceGeneration += 1
+        let gen = evidenceGeneration, box = Box(value: report), pex = PexTool.executable
+        evidenceProgress = pex == nil ? nil : 0
+        Task.detached(priority: .userInitiated) {
+            let ev = ScriptEvidenceBuilder.build(box.value, pex: pex) { p in
+                Task { @MainActor in if gen == self.evidenceGeneration, self.evidenceProgress != nil { self.evidenceProgress = p } }
+            }
+            let out = Box(value: ev)
+            await MainActor.run {
+                guard gen == self.evidenceGeneration else { return }
+                self.evidence = out.value
+                self.evidenceProgress = nil
+                if self.selectedScript == nil || !out.value.contains(where: { $0.id == self.selectedScript }) {
+                    self.selectedScript = out.value.first?.id
+                }
+            }
+        }
+    }
+
+    var selectedEvidence: ScriptEvidence? { evidence.first { $0.id == selectedScript } ?? evidence.first }
+
+    /// Téléchargement de pex, sur clic de l'utilisateur (accord) : empreinte vérifiée avant installation.
+    func installPex() {
+        guard pexProgress == nil else { return }
+        pexError = ""
+        pexProgress = 0
+        Task.detached(priority: .userInitiated) {
+            do {
+                try await PexTool.install { p in Task { @MainActor in self.pexProgress = max(self.pexProgress ?? 0, p) } }
+                await MainActor.run {
+                    self.pexProgress = nil
+                    self.pexInstalled = PexTool.isInstalled
+                    self.buildEvidence()
+                }
+            } catch {
+                let msg = "\(error)"
+                await MainActor.run { self.pexProgress = nil; self.pexError = msg }
+            }
+        }
+    }
+
+    func removePex() {
+        PexTool.remove()
+        pexInstalled = PexTool.isInstalled
+        buildEvidence()
+    }
+
+    /// Écrit la source reconstruite dans le cache de pex et l'ouvre dans l'éditeur par défaut des .psc.
+    func openSource(_ ev: ScriptEvidence) {
+        guard let src = ev.source else { return }
+        let dir = PyFS.join(PexTool.cacheDir, "sources")
+        try? FileManager.default.createDirectory(atPath: dir, withIntermediateDirectories: true)
+        let path = PyFS.join(dir, ev.name + ".psc")
+        do {
+            try src.write(toFile: path, atomically: true, encoding: .utf8)
+            let url = URL(fileURLWithPath: path)
+            if NSWorkspace.shared.urlForApplication(toOpen: url) != nil { NSWorkspace.shared.open(url) }
+            else { NSWorkspace.shared.open([url], withApplicationAt: URL(fileURLWithPath: "/System/Applications/TextEdit.app"), configuration: NSWorkspace.OpenConfiguration()) }
+        } catch { warn(L("Export impossible : {msg}", ["msg": error.localizedDescription])) }
+    }
+
+    // MARK: Thème
+
+    /// « dark » ou « light » (sable) ; vide : celui du système.
+    var isLight: Bool {
+        switch settings["theme"] ?? "" {
+        case "light": true
+        case "dark": false
+        default: NSApp.effectiveAppearance.bestMatch(from: [.darkAqua, .aqua]) == .aqua
+        }
+    }
+
+    func applyTheme() {
+        switch settings["theme"] ?? "" {
+        case "light": NSApp.appearance = NSAppearance(named: .aqua)
+        case "dark": NSApp.appearance = NSAppearance(named: .darkAqua)
+        default: NSApp.appearance = nil
+        }
+        window?.backgroundColor = NSColor(Socle.C.bg)
+    }
+
+    func toggleTheme() {
+        settings["theme"] = isLight ? "dark" : "light"
+        Config.saveSettings(settings)
+        applyTheme()
+        tick += 1
+    }
+
     // MARK: Langue
 
     /// Choix du menu Langue : « auto » ou fr/en/it/es. Les textes de l'audit étant produits dans la langue active, l'audit est refait.
@@ -420,7 +538,7 @@ final class AppModel {
 
     private func chatDone(_ report: AuditReport, _ answer: String) {
         stopThinking()
-        if auditReport == nil { auditReport = report; reportText = Self.renderAudit(report) }
+        if auditReport == nil { auditReport = report; auditShown = true; reportText = Self.renderAudit(report); buildEvidence() }
         chatHistory.append(ChatMessage(role: "assistant", content: answer))
         chat.append(ChatEntry(who: .assistant, text: answer))
         chatBusy = false

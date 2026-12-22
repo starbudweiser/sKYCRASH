@@ -954,16 +954,6 @@
   "Qual è la causa più probabile dell'ultimo crash? Cosa devo controllare per primo?",
   "¿Cuál es la causa más probable del último crash? ¿Qué debo comprobar primero?"
  ],
- "Vous": [
-  "You",
-  "Tu",
-  "Tú"
- ],
- "Assistant": [
-  "Assistant",
-  "Assistente",
-  "Asistente"
- ],
  "Erreur": [
   "Error",
   "Errore",
@@ -2658,5 +2648,455 @@
   "… and {n} more folders",
   "… e altre {n} cartelle",
   "… y {n} carpetas más"
+ ],
+ "AVERT.": [
+  "WARN.",
+  "AVV.",
+  "AVISO"
+ ],
+ "Analyse rapide des logs des dossiers configurés": [
+  "Quick scan of the logs in the configured folders",
+  "Analisi rapida dei log delle cartelle configurate",
+  "Análisis rápido de los logs de las carpetas configuradas"
+ ],
+ "Appel possible sur un objet vide": [
+  "Possible call on an empty object",
+  "Possibile chiamata su un oggetto vuoto",
+  "Posible llamada sobre un objeto vacío"
+ ],
+ "Appel récursif sans condition": [
+  "Unconditional recursive call",
+  "Chiamata ricorsiva senza condizione",
+  "Llamada recursiva sin condición"
+ ],
+ "Aucun risque connu de niveau avertissement dans ce script.": [
+  "No known warning-level risk in this script.",
+  "Nessun rischio noto di livello avviso in questo script.",
+  "Ningún riesgo conocido de nivel aviso en este script."
+ ],
+ "Aucun script cité par les logs analysés.": [
+  "No script is mentioned in the analysed logs.",
+  "Nessuno script citato nei log analizzati.",
+  "Ningún script aparece en los logs analizados."
+ ],
+ "Aucun script à afficher.": [
+  "No script to show.",
+  "Nessuno script da mostrare.",
+  "Ningún script que mostrar."
+ ],
+ "Boucle d'attente sans limite": [
+  "Waiting loop with no limit",
+  "Ciclo di attesa senza limite",
+  "Bucle de espera sin límite"
+ ],
+ "Boucle d'attente sans pause": [
+  "Waiting loop with no pause",
+  "Ciclo di attesa senza pausa",
+  "Bucle de espera sin pausa"
+ ],
+ "Boucle sans fin": [
+  "Endless loop",
+  "Ciclo infinito",
+  "Bucle infinito"
+ ],
+ "CE QUE PEX RELÈVE": [
+  "WHAT PEX FINDS",
+  "COSA RILEVA PEX",
+  "LO QUE DETECTA PEX"
+ ],
+ "Ce script n'existe ni dans le jeu, ni dans les mods, ni dans les archives : rien à reconstruire. Le mod qui le fournissait a sans doute été retiré.": [
+  "This script is not in the game, the mods or the archives, so there is nothing to rebuild. The mod that provided it was probably removed.",
+  "Questo script non è né nel gioco, né nelle mod, né negli archivi: non c'è nulla da ricostruire. La mod che lo forniva è stata probabilmente rimossa.",
+  "Este script no está ni en el juego, ni en los mods, ni en los archivos: no hay nada que reconstruir. El mod que lo aportaba seguramente se retiró."
+ ],
+ "Changement vers un état inconnu": [
+  "Switch to an unknown state",
+  "Passaggio a uno stato sconosciuto",
+  "Cambio a un estado desconocido"
+ ],
+ "Code jamais exécuté": [
+  "Code that never runs",
+  "Codice mai eseguito",
+  "Código que nunca se ejecuta"
+ ],
+ "Condition jamais vraie": [
+  "Condition never true",
+  "Condizione mai vera",
+  "Condición nunca verdadera"
+ ],
+ "Condition toujours vraie": [
+  "Condition always true",
+  "Condizione sempre vera",
+  "Condición siempre verdadera"
+ ],
+ "Constats": [
+  "Findings",
+  "Riscontri",
+  "Hallazgos"
+ ],
+ "Décompression impossible : {m}": [
+  "Could not unpack: {m}",
+  "Decompressione impossibile: {m}",
+  "No se pudo descomprimir: {m}"
+ ],
+ "Facultatif : sans lui, sKYCRASH fonctionne comme avant.": [
+  "Optional: without it, sKYCRASH works as before.",
+  "Facoltativo: senza, sKYCRASH funziona come prima.",
+  "Opcional: sin él, sKYCRASH funciona como antes."
+ ],
+ "Fonction citée": [
+  "Cited function",
+  "Funzione citata",
+  "Función citada"
+ ],
+ "Introuvable dans le jeu, les mods et les archives.": [
+  "Not found in the game, the mods or the archives.",
+  "Assente dal gioco, dalle mod e dagli archivi.",
+  "No está en el juego, los mods ni los archivos."
+ ],
+ "L'empreinte du fichier téléchargé ne correspond pas à celle publiée : fichier rejeté.": [
+  "The downloaded file's checksum does not match the published one, so the file was rejected.",
+  "L'impronta del file scaricato non corrisponde a quella pubblicata: file rifiutato.",
+  "La huella del archivo descargado no coincide con la publicada: archivo rechazado."
+ ],
+ "LOGS": [
+  "LOGS",
+  "LOG",
+  "LOGS"
+ ],
+ "Lancez un audit approfondi : les scripts cités par les logs apparaîtront ici.": [
+  "Run a deep audit: the scripts mentioned in the logs will show up here.",
+  "Avvia un audit approfondito: gli script citati nei log appariranno qui.",
+  "Lanza una auditoría a fondo: los scripts que citan los logs aparecerán aquí."
+ ],
+ "Lecture des scripts Papyrus : pex, de cecell (licence GPL-3.0), outil facultatif téléchargé à part et lancé comme un programme séparé.": [
+  "Papyrus script reading: pex by cecell (GPL-3.0 licence), an optional tool downloaded on its own and run as a separate program.",
+  "Lettura degli script Papyrus: pex di cecell (licenza GPL-3.0), strumento facoltativo scaricato a parte ed eseguito come programma separato.",
+  "Lectura de scripts Papyrus: pex, de cecell (licencia GPL-3.0), herramienta opcional que se descarga aparte y se ejecuta como un programa separado."
+ ],
+ "Lecture des scripts…": [
+  "Reading the scripts…",
+  "Lettura degli script…",
+  "Leyendo los scripts…"
+ ],
+ "Lecture du rapport et des logs": [
+  "Reading the report and the logs",
+  "Lettura del rapporto e dei log",
+  "Leyendo el informe y los logs"
+ ],
+ "Lecture seule : rien n'est modifié dans le jeu ni dans les mods.": [
+  "Read-only: nothing changes in the game or the mods.",
+  "Sola lettura: nulla cambia nel gioco né nelle mod.",
+  "Solo lectura: no se modifica nada del juego ni de los mods."
+ ],
+ "Les numéros de ligne du log renvoient à la source d'origine de l'auteur ; la source reconstruite est numérotée autrement, d'où le repérage par fonction.": [
+  "Line numbers in the log refer to the author's original source. The rebuilt source is numbered differently, so functions are found by name.",
+  "I numeri di riga del log si riferiscono al sorgente originale dell'autore. Il sorgente ricostruito ha un'altra numerazione, quindi le funzioni si trovano per nome.",
+  "Los números de línea del log remiten a la fuente original del autor. La fuente reconstruida se numera de otra forma, por eso las funciones se localizan por nombre."
+ ],
+ "Licence GPL-3.0, programme séparé. Se retire dans les réglages.": [
+  "GPL-3.0 licence, separate program. Remove it in the settings.",
+  "Licenza GPL-3.0, programma separato. Si rimuove nelle impostazioni.",
+  "Licencia GPL-3.0, programa separado. Se quita en los ajustes."
+ ],
+ "Lire la source des scripts cités": [
+  "Read the source of the cited scripts",
+  "Leggi il sorgente degli script citati",
+  "Leer la fuente de los scripts citados"
+ ],
+ "Logs, installation, sauvegarde, puis les scripts cités": [
+  "Logs, installation, save, then the cited scripts",
+  "Log, installazione, salvataggio, poi gli script citati",
+  "Logs, instalación, partida guardada y después los scripts citados"
+ ],
+ "Messages de pex, en anglais. Le niveau « info » est masqué.": [
+  "Messages from pex. The “info” level is hidden.",
+  "Messaggi di pex, in inglese. Il livello « info » è nascosto.",
+  "Mensajes de pex, en inglés. El nivel «info» está oculto."
+ ],
+ "Minuterie jamais arrêtée": [
+  "Timer never stopped",
+  "Timer mai fermato",
+  "Temporizador nunca detenido"
+ ],
+ "Minuterie trop rapprochée": [
+  "Timer interval too short",
+  "Timer troppo ravvicinato",
+  "Temporizador demasiado seguido"
+ ],
+ "Outils facultatifs": [
+  "Optional tools",
+  "Strumenti facoltativi",
+  "Herramientas opcionales"
+ ],
+ "Ouvrir la source…": [
+  "Open the source…",
+  "Apri il sorgente…",
+  "Abrir la fuente…"
+ ],
+ "POURQUOI IL EST CITÉ": [
+  "WHY IT IS CITED",
+  "PERCHÉ È CITATO",
+  "POR QUÉ SE CITA"
+ ],
+ "PROVENANCE": [
+  "ORIGIN",
+  "PROVENIENZA",
+  "PROCEDENCIA"
+ ],
+ "Propriété jamais remplie": [
+  "Property never filled",
+  "Proprietà mai valorizzata",
+  "Propiedad nunca rellenada"
+ ],
+ "Rapport": [
+  "Report",
+  "Rapporto",
+  "Informe"
+ ],
+ "SCRIPTS": [
+  "SCRIPTS",
+  "SCRIPT",
+  "SCRIPTS"
+ ],
+ "Sable": [
+  "Sand",
+  "Sabbia",
+  "Arena"
+ ],
+ "Scripts": [
+  "Scripts",
+  "Script",
+  "Scripts"
+ ],
+ "Scripts cités": [
+  "Cited scripts",
+  "Script citati",
+  "Scripts citados"
+ ],
+ "Sombre": [
+  "Dark",
+  "Scuro",
+  "Oscuro"
+ ],
+ "Source et audit des scripts cités. Auteur : cecell, licence GPL-3.0. Empreinte vérifiée au téléchargement.": [
+  "Source and audit of the cited scripts. By cecell, GPL-3.0 licence. Checksum verified on download.",
+  "Sorgente e audit degli script citati. Autore: cecell, licenza GPL-3.0. Impronta verificata al download.",
+  "Fuente y auditoría de los scripts citados. Autor: cecell, licencia GPL-3.0. Huella verificada al descargar."
+ ],
+ "Source indisponible.": [
+  "Source unavailable.",
+  "Sorgente non disponibile.",
+  "Fuente no disponible."
+ ],
+ "Source reconstruite et risques relevés par pex, pour chaque script que les logs citent": [
+  "Rebuilt source and risks found by pex, for each script the logs mention",
+  "Sorgente ricostruito e rischi rilevati da pex, per ogni script citato nei log",
+  "Fuente reconstruida y riesgos que detecta pex, para cada script que citan los logs"
+ ],
+ "Tableau lu une case trop loin": [
+  "Array read one slot too far",
+  "Array letto una casella troppo oltre",
+  "Matriz leída una casilla de más"
+ ],
+ "Tableau utilisé avant d'exister": [
+  "Array used before it exists",
+  "Array usato prima di esistere",
+  "Matriz usada antes de existir"
+ ],
+ "Tout le script": [
+  "Whole script",
+  "Tutto lo script",
+  "Script completo"
+ ],
+ "Téléchargement de pex…": [
+  "Downloading pex…",
+  "Download di pex…",
+  "Descargando pex…"
+ ],
+ "Téléchargement impossible : {m}": [
+  "Download failed: {m}",
+  "Download impossibile: {m}",
+  "No se pudo descargar: {m}"
+ ],
+ "Télécharger": [
+  "Download",
+  "Scarica",
+  "Descargar"
+ ],
+ "Télécharger pex": [
+  "Download pex",
+  "Scarica pex",
+  "Descargar pex"
+ ],
+ "Téléchargé depuis GitHub (2,6 Mo), empreinte vérifiée avant usage.": [
+  "Downloaded from GitHub (2.6 MB), checksum verified before use.",
+  "Scaricato da GitHub (2,6 MB), impronta verificata prima dell'uso.",
+  "Se descarga de GitHub (2,6 MB) y se verifica su huella antes de usarlo."
+ ],
+ "Voir la source et l'audit des scripts cités": [
+  "See the source and audit of the cited scripts",
+  "Vedi sorgente e audit degli script citati",
+  "Ver la fuente y la auditoría de los scripts citados"
+ ],
+ "absent": [
+  "missing",
+  "assente",
+  "ausente"
+ ],
+ "erreurs répétées": [
+  "repeated errors",
+  "errori ripetuti",
+  "errores repetidos"
+ ],
+ "exécutable absent du zip": [
+  "no executable in the zip",
+  "eseguibile assente dallo zip",
+  "el zip no contiene el ejecutable"
+ ],
+ "fichier lâche": [
+  "loose file",
+  "file sciolto",
+  "archivo suelto"
+ ],
+ "introuvable": [
+  "not found",
+  "introvabile",
+  "no encontrado"
+ ],
+ "natives non liées": [
+  "unbound natives",
+  "native non collegate",
+  "nativas sin vincular"
+ ],
+ "non lié": [
+  "not bound",
+  "non collegato",
+  "sin vincular"
+ ],
+ "pex n'a pas pu lire {a}": [
+  "pex could not read {a}",
+  "pex non è riuscito a leggere {a}",
+  "pex no pudo leer {a}"
+ ],
+ "pex n'a pas pu reconstruire ce script : {e}": [
+  "pex could not rebuild this script: {e}",
+  "pex non è riuscito a ricostruire questo script: {e}",
+  "pex no pudo reconstruir este script: {e}"
+ ],
+ "pex reconstruit la source et cherche les risques connus": [
+  "pex rebuilds the source and looks for known risks",
+  "pex ricostruisce il sorgente e cerca i rischi noti",
+  "pex reconstruye la fuente y busca los riesgos conocidos"
+ ],
+ "pex {v} · scripts Papyrus": [
+  "pex {v} · Papyrus scripts",
+  "pex {v} · script Papyrus",
+  "pex {v} · scripts Papyrus"
+ ],
+ "pex · scripts Papyrus": [
+  "pex · Papyrus scripts",
+  "pex · script Papyrus",
+  "pex · scripts Papyrus"
+ ],
+ "pile d'appels": [
+  "call stack",
+  "stack di chiamate",
+  "pila de llamadas"
+ ],
+ "rien à lire": [
+  "nothing to read",
+  "niente da leggere",
+  "nada que leer"
+ ],
+ "sKYCRASH peut reconstruire la source de ces scripts et y chercher les erreurs connues (boucle sans fin, appel sur un objet vide, minuterie jamais arrêtée). Il se sert pour cela de pex, un outil libre écrit par cecell.": [
+  "sKYCRASH can rebuild the source of these scripts and look for known mistakes in it (endless loop, call on an empty object, timer never stopped). It uses pex for this, a free tool written by cecell.",
+  "sKYCRASH può ricostruire il sorgente di questi script e cercarvi gli errori noti (ciclo infinito, chiamata su un oggetto vuoto, timer mai fermato). Per farlo usa pex, uno strumento libero scritto da cecell.",
+  "sKYCRASH puede reconstruir la fuente de estos scripts y buscar en ella los errores conocidos (bucle infinito, llamada sobre un objeto vacío, temporizador nunca detenido). Para ello usa pex, una herramienta libre escrita por cecell."
+ ],
+ "score {score}": [
+  "score {score}",
+  "punteggio {score}",
+  "puntuación {score}"
+ ],
+ "script absent de la source reconstruite de {a}": [
+  "script missing from the rebuilt source of {a}",
+  "script assente dal sorgente ricostruito di {a}",
+  "el script no está en la fuente reconstruida de {a}"
+ ],
+ "seul fournisseur": [
+  "only provider",
+  "unico fornitore",
+  "único proveedor"
+ ],
+ "type différent": [
+  "different type",
+  "tipo diverso",
+  "tipo distinto"
+ ],
+ "{n} avert.": [
+  "{n} warn.",
+  "{n} avv.",
+  "{n} avisos"
+ ],
+ "{n} fournisseur : conflit possible": [
+  "{n} provider: possible conflict",
+  "{n} fornitore: possibile conflitto",
+  "{n} proveedor: posible conflicto"
+ ],
+ "{n} fournisseurs : conflit possible": [
+  "{n} providers: possible conflict",
+  "{n} fornitori: possibile conflitto",
+  "{n} proveedores: posible conflicto"
+ ],
+ "{n} log analysé": [
+  "{n} log analysed",
+  "{n} log analizzato",
+  "{n} log analizado"
+ ],
+ "{n} logs analysés": [
+  "{n} logs analysed",
+  "{n} log analizzati",
+  "{n} logs analizados"
+ ],
+ "{s} existe, mais il ne dérive pas du type de l'objet auquel un plugin l'attache : plugin et scripts viennent de versions différentes du mod.": [
+  "{s} exists but does not derive from the type of the object a plugin attaches it to: the plugin and the scripts come from different versions of the mod.",
+  "{s} esiste, ma non deriva dal tipo dell'oggetto a cui un plugin lo collega: plugin e script vengono da versioni diverse della mod.",
+  "{s} existe, pero no deriva del tipo del objeto al que lo vincula un plugin: el plugin y los scripts vienen de versiones distintas del mod."
+ ],
+ "Événement d'inventaire sans filtre": [
+  "Inventory event with no filter",
+  "Evento d'inventario senza filtro",
+  "Evento de inventario sin filtro"
+ ],
+ "{reason} · {n}×": [
+  "{reason} · {n}×",
+  "{reason} · {n}×",
+  "{reason} · {n}×"
+ ],
+ "{n} ligne masquée": [
+  "{n} line hidden",
+  "{n} riga nascosta",
+  "{n} línea oculta"
+ ],
+ "{n} lignes masquées": [
+  "{n} lines hidden",
+  "{n} righe nascoste",
+  "{n} líneas ocultas"
+ ],
+ "La source montre que ce script dérive de « {t} ». Le log dit qu'un plugin l'attache à un objet d'un autre type : plugin et scripts ne viennent pas de la même version du mod.": [
+  "The source shows this script derives from “{t}”. The log says a plugin attaches it to an object of another type: the plugin and the scripts do not come from the same version of the mod.",
+  "Il sorgente mostra che questo script deriva da « {t} ». Il log dice che un plugin lo collega a un oggetto di un altro tipo: plugin e script non vengono dalla stessa versione della mod.",
+  "La fuente muestra que este script deriva de «{t}». El log dice que un plugin lo vincula a un objeto de otro tipo: el plugin y los scripts no vienen de la misma versión del mod."
+ ],
+ "Installation non localisée : indiquez le dossier du jeu dans les réglages.": [
+  "Installation not found: set the game folder in the settings.",
+  "Installazione non trovata: indica la cartella del gioco nelle impostazioni.",
+  "Instalación no localizada: indica la carpeta del juego en los ajustes."
+ ],
+ "Audit : {verdict}": [
+  "Audit: {verdict}",
+  "Audit: {verdict}",
+  "Auditoría: {verdict}"
  ]
 }

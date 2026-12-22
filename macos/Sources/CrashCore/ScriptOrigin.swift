@@ -10,6 +10,10 @@ public struct ScriptProvider: Equatable {
     public var mod: String
     /// Nom de l'archive BSA, ou vide pour un fichier lâche.
     public var archive: String
+    /// Chemin du .pex lâche ou de l'archive (non comparé : deux fournisseurs égaux ont le même mod et la même archive).
+    public var path: String = ""
+    public init(mod: String, archive: String, path: String = "") { self.mod = mod; self.archive = archive; self.path = path }
+    public static func == (a: Self, b: Self) -> Bool { a.mod == b.mod && a.archive == b.archive }
 }
 
 public enum ScriptOrigin {
@@ -37,12 +41,12 @@ public enum ScriptOrigin {
         func owner(_ rel: String) -> String { mod.isEmpty ? (deployed[rel.lowercased()] ?? "") : mod }
         if let sdir = child(dir, "scripts"), PyFS.isDir(sdir) {
             for n in PyFS.listdir(sdir) ?? [] where n.lowercased().hasSuffix(".pex") {
-                add(&index, stem(n), ScriptProvider(mod: owner("scripts/" + n), archive: ""))
+                add(&index, stem(n), ScriptProvider(mod: owner("scripts/" + n), archive: "", path: PyFS.join(sdir, n)))
             }
         }
         for n in pySorted(PyFS.listdir(dir) ?? []) where n.lowercased().hasSuffix(".bsa") {
-            let m = owner(n)
-            for s in bsaScripts(PyFS.join(dir, n)) { add(&index, s, ScriptProvider(mod: m, archive: n)) }
+            let m = owner(n), path = PyFS.join(dir, n)
+            for s in bsaScripts(path) { add(&index, s, ScriptProvider(mod: m, archive: n, path: path)) }
         }
     }
 
