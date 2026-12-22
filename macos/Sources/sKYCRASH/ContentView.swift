@@ -124,23 +124,34 @@ struct ContentView: View {
 struct ReportPage: View {
     @Bindable var model: AppModel
 
-    private var title: String {
-        guard model.auditShown, let r = model.auditReport else { return L("Rapport") }
-        return L("Audit : {verdict}", ["verdict": r.verdict])
-    }
+    // Titre court : le verdict est déjà dans la carte du rapport ; l'installation se résume à la bouteille (chemin complet en infobulle).
+    private var title: String { model.auditShown && model.auditReport != nil ? L("Audit") : L("Rapport") }
     private var subtitle: String {
         guard model.auditShown, let r = model.auditReport else { return L("Analyse rapide des logs des dossiers configurés") }
         return r.gameDir.isEmpty ? L("Installation non localisée : indiquez le dossier du jeu dans les réglages.")
-            : L("Installation : {dir}", ["dir": r.gameDir])
+            : L("Installation : {dir}", ["dir": Self.shortInstall(r.gameDir)])
+    }
+
+    /// « …/Crossover/Skyrim NextGen/drive_c/… » → « Skyrim NextGen » ; sinon le nom du dossier du jeu.
+    static func shortInstall(_ path: String) -> String {
+        let parts = path.split(separator: "/").map(String.init)
+        if let i = parts.firstIndex(where: { $0.lowercased() == "drive_c" }), i > 0 { return parts[i - 1] }
+        return parts.last ?? path
     }
 
     var body: some View {
+        let _ = model.tick  // redessin au changement de langue
         VStack(spacing: 0) {
             ShadexPageTitle(title: title, subtitle: subtitle) {
-                Button(L("Fichier…")) { model.selectLogFile() }.buttonStyle(ShadexButtonStyle())
-                Button(L("Analyser les logs")) { model.analyzeLogs() }.buttonStyle(ShadexButtonStyle())
-                Button(L("Audit approfondi")) { model.runAudit() }.buttonStyle(ShadexButtonStyle(.primary)).disabled(model.auditBusy)
+                // Boutons d'un même groupe de taille égale : chacun prend la largeur du plus long (groupe en fixedSize)
+                Button { model.selectLogFile() } label: { Text(L("Fichier…")).frame(maxWidth: .infinity) }
+                    .buttonStyle(ShadexButtonStyle())
+                Button { model.analyzeLogs() } label: { Text(L("Analyser les logs")).frame(maxWidth: .infinity) }
+                    .buttonStyle(ShadexButtonStyle())
+                Button { model.runAudit() } label: { Text(L("Audit approfondi")).frame(maxWidth: .infinity) }
+                    .buttonStyle(ShadexButtonStyle(.primary)).disabled(model.auditBusy)
             }
+            .help(model.auditShown ? (model.auditReport?.gameDir ?? "") : "")
             HStack(spacing: Shadex.gap) {
                 LogsPanel(model: model).frame(width: 300)
                 ReportPanel(model: model).frame(minWidth: 420)
@@ -155,6 +166,7 @@ struct LogsPanel: View {
     @Bindable var model: AppModel
 
     var body: some View {
+        let _ = model.tick  // redessin au changement de langue
         VStack(alignment: .leading, spacing: 0) {
             ShadexPanelHeading(text: L("LOGS") + " · \(model.logRows.count)")
             if model.logRows.isEmpty {
@@ -239,6 +251,7 @@ struct ReportPanel: View {
     @Bindable var model: AppModel
 
     var body: some View {
+        let _ = model.tick  // redessin au changement de langue
         VStack(alignment: .leading, spacing: 0) {
             if model.auditBusy {
                 ShadexWaitBlock(title: L("Audit en cours…"), detail: L("Logs, installation, sauvegarde, puis les scripts cités"))
@@ -304,10 +317,11 @@ struct FindingCard: View {
         VStack(alignment: .leading, spacing: 4) {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
                 SeverityBadge(severity: finding.severity)
-                Text(finding.title).fontWeight(.semibold).foregroundStyle(Socle.C.textStrong).frame(maxWidth: .infinity, alignment: .leading)
+                Text(finding.title).fontWeight(.semibold).foregroundStyle(Socle.C.textStrong)
+                    .frame(maxWidth: .infinity, alignment: .leading).layoutPriority(1)
                 if !finding.source.isEmpty {
                     Text(finding.source).font(.system(size: 11.5)).foregroundStyle(Socle.C.textMuted).lineLimit(1).truncationMode(.middle)
-                        .frame(maxWidth: 220, alignment: .trailing)
+                        .frame(minWidth: 60, maxWidth: 170, alignment: .trailing).help(finding.source)
                 }
             }
             if !finding.detail.isEmpty { Text(finding.detail).foregroundStyle(Socle.C.textMuted) }
@@ -337,6 +351,7 @@ struct ChatPanel: View {
     @Bindable var model: AppModel
 
     var body: some View {
+        let _ = model.tick  // redessin au changement de langue
         VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 8) {
                 ShadexPanelHeading(text: L("Assistant IA").uppercased())

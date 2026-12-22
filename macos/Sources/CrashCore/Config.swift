@@ -70,7 +70,8 @@ public enum Config {
     }
 
     public static func saveSettings(_ settings: [String: String]) {
-        let order = AIClient.DEFAULT_SETTINGS.map { $0.0 }
+        let known = AIClient.DEFAULT_SETTINGS.map { $0.0 }
+        let order = known + settings.keys.filter { !known.contains($0) }.sorted()  // réglages ajoutés depuis (thème…) gardés aussi
         let obj: J = .obj(order.compactMap { k in settings[k].map { (k, J.str($0)) } })
         writeConfigFile(readConfigFile().setting("settings", obj))
     }

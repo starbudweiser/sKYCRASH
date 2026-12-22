@@ -3094,9 +3094,9 @@
   "Installazione non trovata: indica la cartella del gioco nelle impostazioni.",
   "Instalación no localizada: indica la carpeta del juego en los ajustes."
  ],
- "Audit : {verdict}": [
-  "Audit: {verdict}",
-  "Audit: {verdict}",
-  "Auditoría: {verdict}"
+ "Audit": [
+  "Audit",
+  "Audit",
+  "Auditoría"
  ]
 }

@@ -8,14 +8,17 @@ struct ScriptsPage: View {
     @Bindable var model: AppModel
 
     var body: some View {
+        let _ = model.tick
         VStack(spacing: 0) {
             ShadexPageTitle(title: L("Scripts cités"),
                             subtitle: L("Source reconstruite et risques relevés par pex, pour chaque script que les logs citent")) {
                 if let ev = model.selectedEvidence, ev.source != nil {
-                    Button(L("Ouvrir la source…")) { model.openSource(ev) }.buttonStyle(ShadexButtonStyle())
+                    Button { model.openSource(ev) } label: { Text(L("Ouvrir la source…")).frame(maxWidth: .infinity) }
+                        .buttonStyle(ShadexButtonStyle())
                 }
                 if model.auditReport == nil {
-                    Button(L("Audit approfondi")) { model.runAudit() }.buttonStyle(ShadexButtonStyle(.primary)).disabled(model.auditBusy)
+                    Button { model.runAudit() } label: { Text(L("Audit approfondi")).frame(maxWidth: .infinity) }
+                        .buttonStyle(ShadexButtonStyle(.primary)).disabled(model.auditBusy)
                 }
             }
             HStack(spacing: Shadex.gap) {
@@ -64,6 +67,7 @@ struct ScriptListPanel: View {
     @Bindable var model: AppModel
 
     var body: some View {
+        let _ = model.tick
         VStack(alignment: .leading, spacing: 0) {
             ShadexPanelHeading(text: L("SCRIPTS") + " · \(model.evidence.count)")
             if model.evidence.isEmpty {
@@ -122,6 +126,7 @@ struct SourcePanel: View {
     @Bindable var model: AppModel
 
     var body: some View {
+        let _ = model.tick
         VStack(alignment: .leading, spacing: 0) {
             if !model.pexInstalled {
                 PexOffer(model: model)
@@ -305,6 +310,7 @@ struct PexOffer: View {
     @Bindable var model: AppModel
 
     var body: some View {
+        let _ = model.tick
         VStack(alignment: .leading, spacing: 10) {
             Text(L("Lire la source des scripts cités")).font(.system(size: 15, weight: .bold)).foregroundStyle(Socle.C.textStrong)
             Text(L("sKYCRASH peut reconstruire la source de ces scripts et y chercher les erreurs connues (boucle sans fin, appel sur un objet vide, minuterie jamais arrêtée). Il se sert pour cela de pex, un outil libre écrit par cecell."))
@@ -348,6 +354,7 @@ struct WhyPanel: View {
     @Bindable var model: AppModel
 
     var body: some View {
+        let _ = model.tick
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 if let ev = model.selectedEvidence {

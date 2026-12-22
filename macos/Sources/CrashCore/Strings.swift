@@ -620,5 +620,5 @@ let translations: [String: [String]] = [
     "{n} lignes masquées": ["{n} lines hidden", "{n} righe nascoste", "{n} líneas ocultas"],
     "La source montre que ce script dérive de « {t} ». Le log dit qu'un plugin l'attache à un objet d'un autre type : plugin et scripts ne viennent pas de la même version du mod.": ["The source shows this script derives from “{t}”. The log says a plugin attaches it to an object of another type: the plugin and the scripts do not come from the same version of the mod.", "Il sorgente mostra che questo script deriva da « {t} ». Il log dice che un plugin lo collega a un oggetto di un altro tipo: plugin e script non vengono dalla stessa versione della mod.", "La fuente muestra que este script deriva de «{t}». El log dice que un plugin lo vincula a un objeto de otro tipo: el plugin y los scripts no vienen de la misma versión del mod."],
     "Installation non localisée : indiquez le dossier du jeu dans les réglages.": ["Installation not found: set the game folder in the settings.", "Installazione non trovata: indica la cartella del gioco nelle impostazioni.", "Instalación no localizada: indica la carpeta del juego en los ajustes."],
-    "Audit : {verdict}": ["Audit: {verdict}", "Audit: {verdict}", "Auditoría: {verdict}"],
+    "Audit": ["Audit", "Audit", "Auditoría"],
 ]
