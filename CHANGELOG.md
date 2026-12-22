@@ -6,7 +6,8 @@ Notes de version / release notes (EN + FR). Translations in IT and ES: see the N
 
 **English**
 
-- New look, taken from sHADEX: a top band with a Report / Scripts switch, three matte panels (logs, report, assistant), the assistant as message bubbles, settings shown over the window, a light grain on the panels, and a Sand / Dark button.
+- New look, taken from sHADEX: a top band with a Report / Scripts switch, three matte panels (logs, report, assistant), the assistant as message bubbles, settings shown over the window, a light grain on the panels, and a Sand / Dark button that is remembered.
+- The page title stays short and shows the bottle name, with the full path in the tooltip.
 - The report is now laid out: verdict, ranked suspects, then findings as cards.
 - New Scripts view. For every script the logs mention (call stacks, unbound scripts, wrong types, unbound natives), sKYCRASH shows why it is cited, which mod or archive provides it, its rebuilt source with the cited functions highlighted, and the risks `pex audit` finds (warning level and above).
 - Script reading uses pex by cecell (GPL-3.0), an optional tool. sKYCRASH downloads it from GitHub only when you ask, checks its published checksum and runs it as a separate program. Without it, everything works as before. You can remove it in Settings.
@@ -14,7 +15,8 @@ Notes de version / release notes (EN + FR). Translations in IT and ES: see the N
 
 **Français**
 
-- Nouvelle apparence, reprise de sHADEX : un bandeau avec la bascule Rapport / Scripts, trois panneaux mats (logs, rapport, assistant), l'assistant en bulles, les réglages par-dessus la fenêtre, un grain léger sur les panneaux et un bouton Sable / Sombre.
+- Nouvelle apparence, reprise de sHADEX : un bandeau avec la bascule Rapport / Scripts, trois panneaux mats (logs, rapport, assistant), l'assistant en bulles, les réglages par-dessus la fenêtre, un grain léger sur les panneaux et un bouton Sable / Sombre qui est retenu.
+- Le titre de page reste court et montre le nom de la bouteille, le chemin complet est dans l'infobulle.
 - Le rapport est mis en forme : verdict, suspects classés, puis les constats en cartes.
 - Nouvelle vue Scripts. Pour chaque script que les logs citent (piles d'appels, scripts non liés, types différents, natives non liées), sKYCRASH montre pourquoi il est cité, quel mod ou quelle archive le fournit, sa source reconstruite avec les fonctions citées surlignées, et les risques relevés par `pex audit` (niveau avertissement et au-dessus).
 - La lecture des scripts passe par pex, de cecell (GPL-3.0), un outil facultatif. sKYCRASH le télécharge depuis GitHub seulement à votre demande, vérifie son empreinte publiée et le lance comme un programme séparé. Sans lui, tout marche comme avant. Il se retire dans les réglages.
