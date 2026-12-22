@@ -27,3 +27,7 @@ macos/.swiftpm/
 
 # Ancien environnement Python (version PyQt6 retirée)
 .venv/
+
+# Matière de fabrication et archives (règle d'arborescence)
+dev/work/
+dev/archives/

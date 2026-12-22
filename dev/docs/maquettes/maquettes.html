@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>sKYCRASH — maquette façon sHADEX</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg-sunken);color:var(--text);font:13px/1.4 var(--font-sans)}
+body{padding:14px}
+button{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.outils{width:min(1400px,100%);margin:0 auto 10px;display:flex;gap:8px;align-items:center;color:var(--text-muted);font-size:12px}
+.outils .sp{flex:1}
+/* fenêtre : copie de sHADEX (Flat Mat) */
+.fen{width:min(1400px,100%);height:860px;margin:auto;display:flex;flex-direction:column;background:var(--bg);border-radius:12px;border:1px solid var(--border);overflow:hidden;position:relative;--m:#ff7a00}
+[data-theme="light"] .fen{--m:#c2570c}
+.bandeau{height:52px;flex:none;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 14px 0 20px;background:var(--surface-raised);border-bottom:1px solid var(--border)}
+.gauche-b{display:flex;align-items:center;gap:14px}.droite-b{display:flex;justify-content:flex-end;gap:8px}
+.feux{display:flex;gap:9px}.feux i{width:12px;height:12px;border-radius:50%;background:var(--control-strong)}
+.nom{font-weight:700;font-size:19px;color:var(--text-strong)}.nom em{font-style:normal;color:var(--m)}
+.version{color:var(--text-muted);font-size:11px;font-variant-numeric:tabular-nums;margin-left:-6px;position:relative;top:2px}
+.bascule{display:flex;gap:2px;padding:3px;background:var(--bg-sunken);border-radius:8px}
+.bascule button{white-space:nowrap;border:0;background:none;min-width:104px;padding:4px 10px;border-radius:6px;cursor:pointer;color:var(--text-muted)}
+.bascule button.on{background:var(--surface-selected);color:var(--text-strong);font-weight:600}
+.bascule .compte{margin-left:6px;font-size:11px;color:var(--warning);font-weight:600}
+.b{border:0;background:var(--control);border-radius:8px;padding:6px 14px;cursor:pointer;white-space:nowrap;min-width:92px}
+.b:hover{background:var(--control-hover)}.b.pri{background:var(--accent-fill);color:var(--on-accent-fill)}.b.pri:hover{background:var(--accent-fill-hover)}
+.b.danger{background:var(--danger-bg);color:var(--danger-soft)}.b.danger:hover{background:var(--danger-fill)}
+.b[disabled]{opacity:.45;cursor:default}
+.titre{display:flex;align-items:center;gap:8px;padding:12px 14px 8px;min-height:52px}
+.titre h1{margin:0;font-size:18px;color:var(--text-strong);white-space:nowrap}
+.titre h1 .rouge{color:var(--danger)}
+.titre small{color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.titre .sp{flex:1}.titre .acts{display:flex;gap:8px}
+.pan{background:var(--surface);border-radius:13px;padding:12px;min-height:0;overflow:auto;outline:1px solid var(--border);outline-offset:-1px;display:flex;flex-direction:column}
+.h{margin:0 0 8px;font-size:11px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.02em;display:flex;align-items:center;gap:6px}
+.h .sp{flex:1}
+.vue{flex:1;min-height:0;display:grid;gap:8px;padding:0 14px 14px}
+.vue.rapport{grid-template-columns:300px minmax(0,1fr) 400px}
+.vue.scripts{grid-template-columns:300px minmax(0,1fr) 380px}
+/* liste de gauche (logs / scripts) */
+.liste{display:flex;flex-direction:column;gap:2px;flex:1;min-height:0;overflow:auto}
+.liste button{display:grid;grid-template-columns:9px minmax(0,1fr) auto;column-gap:8px;align-items:center;border:0;background:none;text-align:left;padding:6px 6px;border-radius:8px;cursor:pointer}
+.liste button:hover{background:var(--surface-hover)}.liste button.on{background:var(--surface-selected);color:var(--text-strong);font-weight:600}
+.liste .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.liste .tag{font-size:10.5px;color:var(--text-muted);font-weight:500;white-space:nowrap}
+.liste .sous{grid-column:2/4;font-size:11px;color:var(--text-muted);font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pastille{width:9px;height:9px;border-radius:3px;background:var(--pt)}
+.pied{display:flex;flex-direction:column;gap:6px;margin-top:10px}.pied .b{width:100%}
+.vide{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--text-muted);text-align:center;padding:20px}
+/* rapport */
+.verdict{display:flex;gap:12px;align-items:center;padding:12px;border-radius:12px;background:color-mix(in srgb,var(--danger) 14%,var(--surface));margin-bottom:12px}
+.verdict b{color:var(--text-strong);font-size:14px}.verdict p{margin:2px 0 0;color:var(--text-muted)}
+.suspects{display:flex;flex-direction:column;gap:2px;margin-bottom:14px}
+.suspect{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:baseline;padding:6px 8px;border-radius:8px}
+.suspect:first-child{background:var(--control)}
+.suspect .r{color:var(--text-muted);font-variant-numeric:tabular-nums}.suspect b{color:var(--text-strong)}
+.suspect span{color:var(--text-muted);font-size:12px}.suspect .sc{font-variant-numeric:tabular-nums;color:var(--text-muted);font-size:11.5px}
+.constat{padding:10px 12px;border-radius:10px;background:var(--surface-raised);margin-bottom:6px}
+.constat .t{display:flex;gap:8px;align-items:baseline}
+.niv{font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;white-space:nowrap}
+.niv.crit{background:var(--danger-bg);color:var(--danger-soft)}.niv.warn{background:var(--warning-bg);color:var(--warning-soft)}.niv.info{background:var(--success-bg);color:var(--success-soft)}
+.constat .t b{color:var(--text-strong);font-weight:600}.constat .src{margin-left:auto;color:var(--text-muted);font-size:11.5px;white-space:nowrap}
+.constat p{margin:4px 0 0;color:var(--text-muted)}
+.constat .piste{color:var(--accent-text)}
+.constat .lien{display:inline-block;margin-top:6px;color:var(--accent-text);cursor:pointer;font-weight:600}
+.attente{padding:12px;border-radius:12px;background:color-mix(in srgb,var(--action) 24%,var(--surface));margin-bottom:12px}
+.attente b{color:var(--text-strong)}
+.barre{height:6px;border-radius:999px;background:var(--bg-sunken);margin-top:10px;overflow:hidden}.barre i{display:block;height:100%;width:62%;background:var(--action)}
+/* assistant façon Messages */
+.fil{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:2px}
+.demande{align-self:flex-end;max-width:80%;background:color-mix(in srgb,var(--success) 30%,var(--surface));color:var(--text-strong);border-radius:18px 18px 4px 18px;padding:7px 12px}
+.bloc{align-self:flex-start;width:88%;border-radius:18px 18px 18px 4px;padding:10px 12px;background:var(--control)}
+.bloc .lab{font-weight:700;letter-spacing:.04em;font-size:11.5px}
+.bloc p{margin:2px 0 8px}
+.c-v{color:#f87171}.c-c{color:#fbbf24}.c-f{color:#60a5fa}
+[data-theme="light"] .c-v{color:#9e2c1b}[data-theme="light"] .c-c{color:#764b06}[data-theme="light"] .c-f{color:#035a87}
+.saisie{display:flex;gap:8px;margin-top:10px}
+.saisie input{flex:1;min-width:0;border:0;background:var(--bg-sunken);border-radius:8px;padding:7px 12px;color:var(--text)}
+.expliquer{margin-top:8px;width:100%}
+/* scripts */
+.source{font:12px/1.65 var(--font-mono);background:var(--bg-sunken);border-radius:10px;padding:10px 0;overflow:auto;flex:1;min-height:0;-webkit-user-select:text}
+.source .l{display:block;padding:0 12px 0 0;white-space:pre;border-left:2px solid transparent}.source .no{display:inline-block;width:44px;text-align:right;padding-right:12px;color:var(--text-subtle)}
+.source .cite{background:color-mix(in srgb,var(--warning) 7%,transparent);border-left-color:var(--warning)}
+.source .cite .no{color:var(--warning)}
+.source .pale{opacity:.45}
+.kw{color:#c792ea}.ty{color:#82aaff}.cm{color:var(--text-subtle)}
+[data-theme="light"] .kw{color:#7c3aed}[data-theme="light"] .ty{color:#1d4ed8}
+.ent{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.ent b{color:var(--text-strong);font-size:14px}.ent small{color:var(--text-muted)}
+.ent .sp{flex:1}
+.puce{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;padding:2px 9px;border-radius:999px;background:var(--control);font-size:11.5px;color:var(--text-muted)}
+.cadre{background:var(--surface-raised);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.cadre .k{font-size:11px;color:var(--text-muted);margin-bottom:3px}
+.cadre code{font:11.5px/1.5 var(--font-mono);color:var(--text);white-space:pre-wrap;word-break:break-word}
+.avert{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 8px;padding:9px 0;border-top:1px solid var(--border)}
+.avert:first-of-type{border-top:0}
+.avert b{color:var(--text-strong);font-weight:600}.avert .ou{grid-column:2;color:var(--text-muted);font-size:11.5px}
+.avert .msg{grid-column:2;color:var(--text);font-size:12px}
+.note{color:var(--text-muted);font-size:11.5px;margin-top:8px}
+.offre{max-width:460px;text-align:left;background:var(--surface-raised);border-radius:13px;padding:18px;color:var(--text)}
+.offre h3{margin:0 0 8px;color:var(--text-strong);font-size:15px}
+.offre p{margin:0 0 10px;color:var(--text-muted)}
+.offre ul{margin:0 0 14px;padding-left:18px;color:var(--text-muted)}
+.offre .acts{display:flex;justify-content:flex-end;gap:8px}
+/* réglages : feuille de sHADEX */
+.voile{position:absolute;inset:52px 0 0;background:var(--scrim);z-index:20;display:flex;justify-content:center;align-items:flex-start}
+.feuille{margin-top:20px;width:660px;max-height:calc(100% - 32px);overflow:auto;background:var(--surface-raised);border:1px solid var(--border-strong);border-radius:13px;box-shadow:0 12px 32px rgba(0,0,0,.22);padding:20px}
+.feuille h2{margin:0 0 14px;font-size:19px;color:var(--text-strong)}
+.feuille .h{margin-top:4px}
+.groupe{background:var(--surface);border:1px solid var(--border);border-radius:12px;margin-bottom:12px}
+.ligne{display:flex;align-items:center;gap:10px;padding:7px 12px;border-bottom:1px solid var(--border);min-height:40px}
+.ligne:last-child{border-bottom:0}.ligne>span:first-child{flex:1;min-width:0}
+.ligne small{display:block;color:var(--text-muted)}
+.ligne select{background:var(--control);border:0;border-radius:8px;padding:4px 10px;color:var(--text)}
+.ligne .b{width:112px;min-width:0}
+.inter{width:38px;height:22px;border-radius:999px;background:var(--success);position:relative;flex:none}.inter::after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:#f3ead8;right:2px;top:2px}
+.inter.non{background:var(--control-strong)}.inter.non::after{right:auto;left:2px}
+.feuille .pied{flex-direction:row;justify-content:flex-end}.feuille .pied .b{width:auto;flex:none;min-width:112px}
+.legende{width:min(1400px,100%);margin:12px auto 0;color:var(--text-muted);font-size:12px;line-height:1.6}
+.legende b{color:var(--text)}
+</style>
+</head>
+<body>
+<div class="outils">
+  <span>Maquette — sKYCRASH aligné sur sHADEX (Flat Mat). États :</span>
+  <button class="b" data-etat="rapport">Rapport</button>
+  <button class="b" data-etat="attente">Audit en cours</button>
+  <button class="b" data-etat="scripts">Scripts (pex installé)</button>
+  <button class="b" data-etat="sanspex">Scripts (sans pex)</button>
+  <button class="b" data-etat="reglages">Réglages</button>
+  <span class="sp"></span>
+  <button class="b" id="theme">☀ Sable</button>
+</div>
+
+<div class="fen">
+  <header class="bandeau">
+    <div class="gauche-b">
+      <div class="feux"><i></i><i></i><i></i></div>
+      <span class="nom"><em>s</em>KYCRASH</span><span class="version">2.3.0</span>
+    </div>
+    <div class="bascule">
+      <button class="on" data-vue="rapport">Rapport</button>
+      <button data-vue="scripts">Scripts<span class="compte">4</span></button>
+    </div>
+    <div class="droite-b">
+      <button class="b" id="theme2">☀ Sable</button>
+      <button class="b" data-etat="reglages">Réglages</button>
+    </div>
+  </header>
+
+  <!-- ============ VUE RAPPORT ============ -->
+  <section id="v-rapport">
+    <div class="titre">
+      <h1>Audit — suspect principal : <span class="rouge">PapyrusTweaks.dll</span></h1>
+      <small>Installation : …/Skyrim NextGen/drive_c/Games/Skyrim Special Edition</small>
+      <span class="sp"></span>
+      <div class="acts">
+        <button class="b">Fichier…</button>
+        <button class="b">Analyser les logs</button>
+        <button class="b pri">Audit approfondi</button>
+      </div>
+    </div>
+    <div class="vue rapport">
+      <aside class="pan">
+        <div class="h">Logs · 7<span class="sp"></span></div>
+        <div class="liste">
+          <button class="on"><i class="pastille" style="--pt:var(--danger)"></i><span class="n">crash-2026-10-15-22-27-18.log</span><span class="tag">15/10</span><span class="sous">Skyrim · SKSE</span></button>
+          <button><i class="pastille" style="--pt:var(--warning)"></i><span class="n">Papyrus.0.log</span><span class="tag">28/11</span><span class="sous">Skyrim NextGen · Script</span></button>
+          <button><i class="pastille" style="--pt:var(--warning)"></i><span class="n">Papyrus.1.log</span><span class="tag">27/11</span><span class="sous">Skyrim NextGen · Script</span></button>
+          <button><i class="pastille" style="--pt:var(--success)"></i><span class="n">skse64.log</span><span class="tag">28/11</span><span class="sous">Skyrim NextGen · SKSE</span></button>
+          <button><i class="pastille" style="--pt:var(--success)"></i><span class="n">po3_PapyrusExtender.log</span><span class="tag">28/11</span><span class="sous">Skyrim NextGen · SKSE</span></button>
+          <button><i class="pastille" style="--pt:var(--success)"></i><span class="n">CrashLogger.log</span><span class="tag">28/11</span><span class="sous">Skyrim NextGen · SKSE</span></button>
+          <button><i class="pastille" style="--pt:var(--success)"></i><span class="n">EngineFixes.log</span><span class="tag">25/11</span><span class="sous">Skyrim NextGen · SKSE</span></button>
+        </div>
+        <div class="pied">
+          <button class="b">Exporter le diagnostic…</button>
+          <button class="b danger">Purger les logs</button>
+        </div>
+      </aside>
+
+      <main class="pan" id="corps-rapport">
+        <div class="attente" id="attente" hidden>
+          <b>Audit en cours…</b> <span style="color:var(--text-muted)">7 logs, puis l'installation et les scripts cités</span>
+          <div class="barre"><i></i></div>
+        </div>
+        <div class="verdict">
+          <div><b>Crash détecté : PapyrusTweaks.dll en tête</b><p>Accès mémoire invalide dans PapyrusTweaks.dll+0008A70, au chargement d'une partie.</p></div>
+        </div>
+        <div class="h">Suspects classés</div>
+        <div class="suspects">
+          <div class="suspect"><span class="r">1</span><div><b>PapyrusTweaks.dll</b> <span>· adresse fautive dans ce module ; fourni par le mod « Papyrus Tweaks NG »</span></div><span class="sc">score 9</span></div>
+          <div class="suspect"><span class="r">2</span><div><b>PapyrusUtil.dll</b> <span>· cité dans la pile (RDI, R12)</span></div><span class="sc">score 4</span></div>
+          <div class="suspect"><span class="r">3</span><div><b>DefaultOnReadSetQuestStage.psc</b> <span>· script non lié dans Papyrus.0.log ; fourni par l'archive « Skyrim - Misc.bsa »</span></div><span class="sc">score 2</span></div>
+        </div>
+        <div class="h">Constats</div>
+        <div class="constat"><div class="t"><span class="niv crit">CRITIQUE</span><b>Plantage dans un plugin SKSE</b><span class="src">crash-2026-10-15-22-27-18.log</span></div>
+          <p>PapyrusTweaks.dll+0008A70 (push rbx)</p><p class="piste">Piste : mettre à jour Papyrus Tweaks NG ou le désactiver pour vérifier.</p></div>
+        <div class="constat"><div class="t"><span class="niv warn">AVERTISSEMENT</span><b>Scripts non liés à leur quest/objet</b><span class="src">Papyrus.0.log</span></div>
+          <p>SKI_PlayerLoadGameAlias (3×), DefaultOnReadSetQuestStage (1×), PenitusOculatusKeyReward (3×)…</p>
+          <p class="piste">Piste : le script n'existe pas ou n'est pas chargé : mod incomplet, master manquant ou ancien save.</p></div>
+        <div class="constat"><div class="t"><span class="niv info">INFO</span><b>Provenance des scripts</b><span class="src">jeu et mods</span></div>
+          <p>DefaultOnReadSetQuestStage.pex : jeu (Data) [Skyrim - Misc.bsa]<br>Qwib_LanternLLScript.pex : introuvable dans le jeu, les mods et les archives</p>
+          <span class="lien" data-vue="scripts">Voir la source et l'audit des 4 scripts →</span></div>
+        <div class="constat"><div class="t"><span class="niv warn">AVERTISSEMENT</span><b>Contenu Creation Club manquant ou incomplet</b><span class="src">Papyrus.0.log</span></div>
+          <p>ccBGSSSE038_AssassinEnableScript (1×), ccBGSSSE067_ScourgeDremoraScript (1×), ccBGS_JailTriggerScript (1×)</p></div>
+      </main>
+
+      <aside class="pan">
+        <div class="h">Assistant IA<span class="sp"></span><span style="text-transform:none;font-weight:400">Base de connaissances : 14 sources, à jour</span></div>
+        <div class="fil">
+          <div class="demande">Pourquoi ça plante au chargement ?</div>
+          <div class="bloc">
+            <div class="lab c-v">VERDICT</div><p>PapyrusTweaks.dll plante en lisant la configuration de PapyrusUtil au chargement de la partie.</p>
+            <div class="lab c-c">CAUSE</div><p>Versions désaccordées entre Papyrus Tweaks NG 4.1.1 et PapyrusUtil.</p>
+            <div class="lab c-f">À FAIRE</div><p style="margin-bottom:0">1. Mettre Papyrus Tweaks NG à jour.<br>2. Relancer, puis analyser le nouveau log.</p>
+          </div>
+        </div>
+        <div class="saisie"><input placeholder="Votre question…"><button class="b pri">Envoyer</button></div>
+        <button class="b expliquer">Expliquer le crash</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ VUE SCRIPTS ============ -->
+  <section id="v-scripts" hidden>
+    <div class="titre">
+      <h1>Scripts cités</h1>
+      <small>Source reconstruite et risques relevés par pex, pour chaque script que les logs citent</small>
+      <span class="sp"></span>
+      <div class="acts"><button class="b">Ouvrir la source…</button></div>
+    </div>
+    <div class="vue scripts">
+      <aside class="pan">
+        <div class="h">Scripts · 4</div>
+        <div class="liste">
+          <button class="on"><i class="pastille" style="--pt:var(--warning)"></i><span class="n">DMN_SkyshardsFunctions</span><span class="tag">2 avert.</span><span class="sous">pile d'appels · getConfiguratorCount()</span></button>
+          <button><i class="pastille" style="--pt:var(--warning)"></i><span class="n">DefaultOnReadSetQuestStage</span><span class="tag">type</span><span class="sous">non lié · Skyrim - Misc.bsa</span></button>
+          <button><i class="pastille" style="--pt:var(--success)"></i><span class="n">SDA_ModCheckScript</span><span class="tag">0</span><span class="sous">pile d'appels · ModScanSleepTight()</span></button>
+          <button><i class="pastille" style="--pt:var(--control-strong)"></i><span class="n">Qwib_LanternLLScript</span><span class="tag">absent</span><span class="sous">introuvable : rien à lire</span></button>
+        </div>
+      </aside>
+
+      <main class="pan" id="avec-pex">
+        <div class="ent">
+          <b>DMN_SkyshardsFunctions.psc</b>
+          <span class="puce">mod « Skyshards »</span><span class="puce">fichier lâche</span>
+          <span class="sp"></span>
+          <div class="bascule" style="padding:2px"><button class="on" style="min-width:0">Fonction citée</button><button style="min-width:0">Tout le script</button></div>
+        </div>
+<div class="source"><span class="l pale"><span class="no">1</span><span class="kw">Scriptname</span> DMN_SkyshardsFunctions</span><span class="l pale"><span class="no">2</span></span><span class="l pale"><span class="no">⋯</span><span class="cm">; 11 fonctions masquées</span></span><span class="l cite"><span class="no">84</span><span class="ty">Int</span> <span class="kw">Function</span> getConfiguratorCount(<span class="ty">Actor</span> akPlayer, <span class="ty">MiscObject</span> akConfigurator) <span class="kw">Global</span></span><span class="l cite"><span class="no">85</span>    <span class="kw">Return</span> akPlayer.GetItemCount(akConfigurator)</span><span class="l cite"><span class="no">86</span><span class="kw">EndFunction</span></span><span class="l"><span class="no">87</span></span><span class="l"><span class="no">88</span><span class="ty">Bool</span> <span class="kw">Function</span> hasConfigurator(<span class="ty">Actor</span> akPlayer, <span class="ty">MiscObject</span> akConfigurator) <span class="kw">Global</span></span><span class="l"><span class="no">89</span>    <span class="kw">Return</span> getConfiguratorCount(akPlayer, akConfigurator) &gt; 0</span><span class="l"><span class="no">90</span><span class="kw">EndFunction</span></span><span class="l"><span class="no">91</span></span><span class="l cite"><span class="no">92</span><span class="kw">Function</span> giveConfigurator(<span class="ty">Actor</span> akPlayer, <span class="ty">MiscObject</span> akConfigurator) <span class="kw">Global</span></span><span class="l cite"><span class="no">93</span>    <span class="kw">If</span> akPlayer.GetItemCount(akConfigurator) == 0</span><span class="l cite"><span class="no">94</span>        akPlayer.AddItem(akConfigurator, 1, <span class="kw">True</span>)</span><span class="l cite"><span class="no">95</span>    <span class="kw">EndIf</span></span><span class="l cite"><span class="no">96</span><span class="kw">EndFunction</span></span><span class="l pale"><span class="no">⋯</span><span class="cm">; 4 fonctions masquées</span></span></div>
+        <p class="note">Les numéros du log (« Line 201 ») renvoient à la source d'origine de l'auteur ; la source reconstruite est numérotée autrement, d'où le repérage par fonction.</p>
+      </main>
+
+      <main class="pan" id="sans-pex" hidden>
+        <div class="vide">
+          <div class="offre">
+            <h3>Lire la source des scripts cités</h3>
+            <p>sKYCRASH peut reconstruire la source de ces scripts et y chercher les erreurs connues (boucle sans fin, appel sur un objet vide, minuterie jamais arrêtée). Il utilise pour cela pex, un outil libre écrit par cecell.</p>
+            <ul>
+              <li>Téléchargé depuis GitHub (2,6 Mo), empreinte vérifiée avant usage.</li>
+              <li>Facultatif : sans lui, sKYCRASH fonctionne comme avant.</li>
+              <li>Lecture seule : rien n'est modifié dans le jeu ni dans les mods.</li>
+              <li>Licence GPL-3.0, programme séparé. Se retire dans Réglages.</li>
+            </ul>
+            <div class="barre" id="dl" hidden><i style="width:35%;background:var(--accent-fill)"></i></div>
+            <div class="acts" style="margin-top:12px"><button class="b">Plus tard</button><button class="b pri" id="telecharger">Télécharger pex</button></div>
+          </div>
+        </div>
+      </main>
+
+      <aside class="pan">
+        <div class="h">Pourquoi il est cité</div>
+        <div class="cadre"><div class="k">Papyrus.0.log · 17/11 17:31:46 · 2 fois</div>
+          <code>error: Cannot call GetItemCount() on a None object
+  .dmn_skyshardsfunctions.getConfiguratorCount() Line 201
+  .dmn_skyshardsfunctions.giveConfigurator() Line 208</code></div>
+        <div id="releve"><div class="h">Ce que pex relève · 2</div>
+        <div class="avert"><span class="niv warn">AVERT.</span><b>Appel possible sur un objet vide</b>
+          <span class="ou">getConfiguratorCount()</span>
+          <span class="msg">akConfigurator can be None here; test it before calling GetItemCount() on it.</span></div>
+        <div class="avert"><span class="niv warn">AVERT.</span><b>Appel possible sur un objet vide</b>
+          <span class="ou">giveConfigurator()</span>
+          <span class="msg">akConfigurator can be None here; test it before calling AddItem() on it.</span></div>
+        <p class="note">Messages de pex, en anglais. Niveau « info » masqué.</p></div>
+        <div class="h" style="margin-top:12px">Provenance</div>
+        <div class="cadre" style="margin-bottom:0"><code>Data/Scripts/DMN_SkyshardsFunctions.pex
+mod « Skyshards » (seul fournisseur)</code></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ RÉGLAGES ============ -->
+  <div class="voile" id="reglages" hidden>
+    <div class="feuille">
+      <h2>Réglages</h2>
+      <div class="h">Général</div>
+      <div class="groupe">
+        <div class="ligne"><span>Langue</span><select><option>Français</option></select></div>
+        <div class="ligne"><span>Dossier du jeu<small>…/Skyrim NextGen/drive_c/Games/Skyrim Special Edition</small></span><button class="b">Choisir…</button></div>
+        <div class="ligne"><span>Surveiller les nouveaux crashs</span><i class="inter"></i></div>
+        <div class="ligne"><span>Exporter les crashs pour mORTEX</span><i class="inter"></i></div>
+      </div>
+      <div class="h">Outils facultatifs</div>
+      <div class="groupe">
+        <div class="ligne"><span>pex 0.99 · scripts Papyrus<small>Source et audit des scripts cités. cecell, GPL-3.0. Empreinte vérifiée.</small></span><button class="b">Retirer</button></div>
+      </div>
+      <div class="h">Assistant IA</div>
+      <div class="groupe">
+        <div class="ligne"><span>Fournisseur</span><select><option>Gemini</option><option>Ollama (local)</option></select></div>
+        <div class="ligne"><span>Clé Gemini<small>Dans le Trousseau</small></span><button class="b">Modifier…</button></div>
+      </div>
+      <div class="pied"><button class="b" data-etat="rapport">Annuler</button><button class="b pri" data-etat="rapport">Enregistrer</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="legende">
+  <b>Ce qui change.</b> Bandeau de 52 px comme sHADEX (feux, nom avec « s » orange, version, bascule Rapport / Scripts au centre, thème et Réglages à droite).
+  Titre de page avec ses actions à droite (Audit approfondi en bleu). Trois panneaux mats arrondis : logs à gauche, rapport mis en forme (verdict, suspects, constats en cartes) au centre, assistant en bulles façon Messages à droite.
+  Réglages en feuille par-dessus la fenêtre. <b>Nouveau :</b> vue « Scripts » (pex) avec le compteur des scripts cités dans la bascule ; sans pex, une offre de téléchargement.
+</div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+function vue(v){
+  $('#v-rapport').hidden=v!=='rapport'; $('#v-scripts').hidden=v!=='scripts';
+  $$('.bandeau .bascule button').forEach(b=>b.classList.toggle('on',b.dataset.vue===v));
+}
+function etat(e){
+  $('#reglages').hidden=e!=='reglages'; $('#attente').hidden=e!=='attente';
+  if(e==='scripts'||e==='sanspex'){vue('scripts');$('#avec-pex').hidden=e==='sanspex';$('#sans-pex').hidden=e!=='sanspex';$('#releve').hidden=e==='sanspex'}
+  else if(e!=='reglages') vue('rapport');
+}
+$$('[data-etat]').forEach(b=>b.onclick=()=>etat(b.dataset.etat));
+$$('[data-vue]').forEach(b=>b.onclick=()=>vue(b.dataset.vue));
+$('#telecharger').onclick=()=>{$('#dl').hidden=false;$('#telecharger').textContent='Téléchargement…'};
+const th=()=>{const h=document.documentElement;const clair=h.dataset.theme==='dark';h.dataset.theme=clair?'light':'dark';$$('#theme,#theme2').forEach(b=>b.textContent=clair?'☾ Sombre':'☀ Sable')};
+$('#theme').onclick=th;$('#theme2').onclick=th;
+</script>
+</body>
+</html>

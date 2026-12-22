@@ -1,4 +1,4 @@
-// Interface façon sHADEX (modèle Socle « Modèle d'interface sHADEX », maquette maquettes/maquettes.html validée le 22/12) :
+// Interface façon sHADEX (modèle Socle « Modèle d'interface sHADEX », maquette dev/docs/maquettes/maquettes.html validée le 22/12) :
 // bandeau de 52 px avec la bascule Rapport / Scripts, titre de page et ses actions, trois panneaux mats (logs, rapport,
 // assistant en bulles), réglages en feuille par-dessus la fenêtre, grain mat sur les panneaux.
 
