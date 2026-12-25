@@ -1,0 +1,15 @@
+{
+  "nom": "sKYCRASH",
+  "lettre": 0,
+  "accent": "#d96a00",
+  "version": "2.3.0",
+  "date": ["22 décembre 2026", "December 22, 2026"],
+  "collection": "SKYRIM MAC TOOLKIT",
+  "auteurs": "Starbudweiser & Claude Code (Anthropic)",
+  "licence": "MIT",
+  "depot": "github.com/starbudweiser/sKYCRASH",
+  "icone": "../../assets/icon.png",
+  "img": "../img",
+  "sortie": "..",
+  "documents": ["presentation", "guide"]
+}

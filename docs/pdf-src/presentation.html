@@ -1,0 +1,111 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>sKYCRASH · Présentation / Overview</title><style>
+@page { size: 297mm 210mm; margin: 0; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; background: #fff; color: #26231e; font: 11.6pt/1.55 -apple-system, "SF Pro Text", "Helvetica Neue", Helvetica, sans-serif; }
+:root { --paper: #f6f2ea; --ink: #26231e; --ink2: #4f493f; --line: #ddd5c8; --accent: #d96a00; --dark: #131316; --card: #fffdf9; }
+.serif { font-family: "Iowan Old Style", "Palatino", "Hoefler Text", Georgia, serif; }
+.m { color: var(--accent); }
+.nm { text-transform: none; white-space: nowrap; }
+.side { display: flex; gap: 6mm; align-items: flex-start; }
+.side > .shot { flex: none; }
+.ident { display: flex; gap: 5mm; align-items: center; margin: 0 0 10px; }
+.ident img { width: 16mm; height: 16mm; }
+.page { position: relative; width: 297mm; height: 210mm; overflow: hidden; page-break-after: always; break-after: page; background: var(--paper); padding: 16mm 15mm 14mm 15mm; }
+.page:last-child { page-break-after: auto; break-after: auto; }
+.rh { position: absolute; left: 15mm; right: 15mm; top: 7mm; display: flex; justify-content: space-between; font-size: 7.8pt; letter-spacing: .14em; text-transform: uppercase; color: var(--ink2); }
+.rf { position: absolute; left: 15mm; right: 15mm; bottom: 6mm; display: flex; justify-content: space-between; font-size: 7.8pt; color: var(--ink2); }
+.rf b { color: var(--ink); }
+.bi { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12mm; position: relative; }
+.bi::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 0; border-left: .5pt solid var(--line); }
+.bi > .col { min-width: 0; }
+.tag { display: inline-block; font-size: 7.4pt; letter-spacing: .16em; text-transform: uppercase; color: var(--ink2); margin-bottom: 3px; }
+.kick { font-size: 8.4pt; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 4px; }
+h1, h2, h3, h4 { font-family: "Iowan Old Style", "Palatino", Georgia, serif; font-weight: 600; line-height: 1.12; margin: 0; letter-spacing: -.005em; }
+h2 { font-size: 25pt; margin-bottom: 8px; }
+h3 { font-size: 15.5pt; margin: 12px 0 5px; }
+h4 { font-size: 12pt; margin: 9px 0 3px; font-family: -apple-system, "SF Pro Text", Helvetica, sans-serif; font-weight: 700; }
+p { margin: 0 0 8px; }
+.lead { font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 14.5pt; line-height: 1.45; color: #2e2a23; }
+.drop::first-letter { float: left; font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 40pt; line-height: .82; padding: 3px 6px 0 0; color: var(--accent); font-weight: 600; }
+ul, ol { margin: 0 0 6px; padding-left: 15px; }
+li { margin: 1.5px 0; }
+code, .mono { font-family: "SF Mono", Menlo, monospace; font-size: 9.6pt; }
+code { background: #ece6da; border-radius: 3px; padding: 0 3px; }
+kbd { font-family: "SF Mono", Menlo, monospace; font-size: 9pt; background: #fff; border: .6pt solid #cfc6b6; border-bottom-width: 1.2pt; border-radius: 3px; padding: 0 4px; }
+pre { background: #1b1b1e; color: #e8e6e3; border-radius: 7px; padding: 8px 10px; font: 9pt/1.45 "SF Mono", Menlo, monospace; white-space: pre-wrap; margin: 4px 0 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 10.4pt; margin: 4px 0 8px; }
+th { text-align: left; font-weight: 700; font-size: 8pt; letter-spacing: .1em; text-transform: uppercase; color: var(--ink2); border-bottom: 1pt solid var(--ink); padding: 3px 6px 3px 0; }
+td { padding: 4.4px 7px 4.4px 0; border-bottom: .5pt solid var(--line); vertical-align: top; }
+td:first-child { font-weight: 600; padding-right: 14px; }
+.note { background: var(--card); border-left: 2.4pt solid var(--accent); border-radius: 0 8px 8px 0; padding: 8px 12px; margin: 8px 0 10px; font-size: 10.8pt; }
+.note.dark { background: var(--dark); color: #eceae6; border-left-color: #0a84ff; }
+.pull { font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 19pt; line-height: 1.22; font-style: italic; color: var(--ink); border-top: 2pt solid var(--accent); padding-top: 8px; margin: 6px 0 10px; }
+.stats { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0 8mm; margin: 8px 0 10px; }
+.stat { border-top: 1.4pt solid var(--ink); padding-top: 5px; }
+.stat .v { font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 27pt; line-height: 1; font-weight: 600; white-space: nowrap; }
+.stat .v small { font-size: 12pt; color: var(--ink2); font-weight: 400; }
+.stat .l { font-size: 9.6pt; color: var(--ink2); margin-top: 3px; }
+figure { margin: 6px 0 8px; }
+figure img, figure svg { display: block; max-width: 100%; }
+figcaption { font-size: 9pt; color: var(--ink2); font-style: italic; margin-top: 5px; }
+.shot { border-radius: 9px; overflow: hidden; box-shadow: 0 1.2mm 4mm rgba(38,35,30,.22), 0 0 0 .4pt rgba(38,35,30,.25); background: #000; }
+.shot img { width: 100%; }
+.full { grid-column: 1 / -1; }
+.band { position: absolute; left: 0; right: 0; background: var(--dark); color: #fff; }
+.card { background: var(--card); border: .5pt solid var(--line); border-radius: 9px; padding: 8px 10px; }
+.card h4 { margin-top: 0; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 8px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px 8px; }
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px 8px; }
+.sw { border-radius: 8px; padding: 8px 8px 6px; font-size: 8.6pt; border: .5pt solid rgba(0,0,0,.12); }
+.sw b { display: block; font-size: 10pt; }
+.pillx { display: inline-block; border-radius: 99px; background: #ece6da; padding: 1px 9px; font-size: 8pt; font-weight: 600; }
+.mk { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 9.6pt; font-weight: 700; line-height: 18px; text-align: center; box-shadow: 0 0 0 1.4pt #fff; }
+.legend { counter-reset: lg; list-style: none; padding: 0; margin: 0; font-size: 10.4pt; }
+.legend li { position: relative; padding-left: 22px; margin: 4px 0; }
+.legend li::before { counter-increment: lg; content: counter(lg); position: absolute; left: 0; top: 1px; width: 15px; height: 15px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 8.6pt; font-weight: 700; line-height: 15px; text-align: center; }
+
+/* couverture */
+.cover { padding: 0; background: var(--paper); }
+.cover .art { position: absolute; left: 127mm; top: 0; width: 170mm; height: 210mm; object-fit: cover; }
+.cover .plate { position: absolute; left: 15mm; top: 15mm; bottom: 15mm; width: 100mm; padding: 10mm 0 0; display: flex; flex-direction: column; }
+.cover h1 { font-size: 46pt; letter-spacing: -.02em; line-height: 1; margin: 6px 0 8px; }
+.cover .kind { font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 22pt; font-style: italic; line-height: 1.18; margin-bottom: 10px; }
+.cover .sub p { font-size: 11.6pt; color: #3a352d; margin-bottom: 5px; }
+.cover .meta { margin-top: auto; font-size: 8.8pt; color: var(--ink2); border-top: .6pt solid var(--line); padding-top: 6px; }
+.cover .meta b { color: var(--ink); }
+
+/* ouverture de chapitre */
+.opener { padding: 0; }
+.opener .art { position: absolute; left: 0; top: 0; width: 112mm; height: 210mm; object-fit: cover; }
+.opener .txt { position: absolute; left: 126mm; right: 15mm; top: 34mm; bottom: 14mm; }
+.opener .num { font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 96pt; line-height: .85; color: var(--accent); font-weight: 600; margin-bottom: 8px; }
+.opener.right .art { left: auto; right: 0; }
+.opener .one { min-width: 0; }
+.opener.right .txt { left: 15mm; right: 126mm; }
+
+/* sommaire */
+.toc { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12mm; }
+.toc .it { display: grid; grid-template-columns: 17mm 1fr auto; align-items: baseline; padding: 4.4px 0; border-bottom: .5pt solid var(--line); }
+.toc .it .n { font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 17pt; color: var(--accent); }
+.toc .it .t { font-size: 11.4pt; font-weight: 600; }
+.toc .it .p { font-size: 9.6pt; color: var(--ink2); }
+.dark-page { background: var(--dark); color: #eceae6; }
+.dark-page .rh, .dark-page .rf { color: #8d8a85; }
+.dark-page .rf b { color: #fff; }
+.dark-page h2, .dark-page h3 { color: #fff; }
+.dark-page td { border-color: #2e2e33; }
+.dark-page th { color: #9a978f; border-color: #55534e; }
+</style></head><body>
+<section class="page cover"><img class="art" src="../img/cover.jpg" alt="">
+<div class="plate"><div class="kick">SKYRIM MAC TOOLKIT</div><h1><span class="nm"><span class="m">s</span>KYCRASH</span></h1>
+<div class="kind">Présentation<br><span style="color:#5f594d">Overview</span></div>
+<div class="sub"><p>Lire les rapports de crash de Skyrim sur Mac et classer les suspects, preuves à l'appui.</p><p style="color:#4f493f">Read Skyrim crash reports on a Mac and rank the suspects, with the evidence.</p></div>
+<div class="meta"><b>Version 2.3.0</b> · 22 décembre 2026 · December 22, 2026<br>Starbudweiser &amp; Claude Code (Anthropic) · MIT · github.com/starbudweiser/sKYCRASH</div></div></section>
+<section class="page "><div class="rh"><span><span class="nm"><span class="m">s</span>KYCRASH</span> · Présentation · Overview</span><span>En bref · In short</span></div><div class="bi" style="margin-bottom:6px"><div class=col><div class="kick">En bref · In short</div><h2>Après un plantage</h2></div><div class="col"><div class="kick" style="color:#5f594d">&nbsp;</div><h2 style="color:#5a5448">After a crash</h2></div></div><div class="bi "><div class="col" lang="fr"><span class="tag">Français</span><p class="lead"><span class="nm"><span class="m">s</span>KYCRASH</span> est une appli Mac pour les joueurs de Skyrim Special Edition sous CrossOver. Elle lit les rapports de Crash Logger SSE et de .NET Script Framework, les journaux SKSE et Papyrus, puis les compare à votre installation et à votre dernière sauvegarde.</p></div><div class="col" lang="en"><span class="tag">English</span><p class="lead"><span class="nm"><span class="m">s</span>KYCRASH</span> is a Mac app for Skyrim Special Edition players on CrossOver. It reads Crash Logger SSE and .NET Script Framework reports and the SKSE and Papyrus logs, then compares them with your installation and your last save.</p></div></div><div class="bi "><div class="col" lang="fr"><p class="">Le résultat est une liste de suspects classés (DLL, plugins, scripts), avec pour chacun les lignes qui le désignent et une piste à essayer.</p></div><div class="col" lang="en"><p class="">You get a ranked list of suspects (DLLs, plugins, scripts), each with the lines that point to it and something to try.</p></div></div><div class="bi "><div class="col" lang="fr"><div class="grid2"><div class="card"><h4 style="margin-top:0">Audit</h4><p style="margin:0">Un verdict, des suspects classés et des constats triés par gravité.</p></div><div class="card"><h4 style="margin-top:0">Installation</h4><p style="margin:0">Version du jeu, Address Library, DLL SKSE, plugins.txt.</p></div><div class="card"><h4 style="margin-top:0">Scripts</h4><p style="margin:0">La source reconstruite des scripts cités, avec pex.</p></div><div class="card"><h4 style="margin-top:0">Assistant</h4><p style="margin:0">Facultatif : Ollama sur votre Mac, ou Gemini avec votre clé.</p></div></div></div><div class="col" lang="en"><div class="grid2"><div class="card"><h4 style="margin-top:0">Audit</h4><p style="margin:0">A verdict, ranked suspects and findings sorted by severity.</p></div><div class="card"><h4 style="margin-top:0">Installation</h4><p style="margin:0">Game version, Address Library, SKSE DLLs, plugins.txt.</p></div><div class="card"><h4 style="margin-top:0">Scripts</h4><p style="margin:0">The rebuilt source of cited scripts, with pex.</p></div><div class="card"><h4 style="margin-top:0">Assistant</h4><p style="margin:0">Optional: Ollama on your Mac, or Gemini with your key.</p></div></div></div></div><div class="rf"><span>SKYRIM MAC TOOLKIT · v2.3.0</span><b>2</b></div></section>
+<section class="page "><div class="rh"><span><span class="nm"><span class="m">s</span>KYCRASH</span> · Présentation · Overview</span><span>Rapport · Report</span></div><div class="bi" style="margin-bottom:6px"><div class=col><div class="kick">Rapport · Report</div><h2>Les suspects d'abord</h2></div><div class="col"><div class="kick" style="color:#5f594d">&nbsp;</div><h2 style="color:#5a5448">Suspects first</h2></div></div><div class="bi "><div class="col" lang="fr"><figure><div class="shot"><img src="../img/rapport-fr.png" alt="" style=""></div><figcaption>Audit d'un plantage fictif, avec l'assistant à droite.</figcaption></figure></div><div class="col" lang="en"><figure><div class="shot"><img src="../img/rapport-en.png" alt="" style=""></div><figcaption>Audit of a made-up crash, with the assistant on the right.</figcaption></figure></div></div><div class="rf"><span>SKYRIM MAC TOOLKIT · v2.3.0</span><b>3</b></div></section>
+<section class="page "><div class="rh"><span><span class="nm"><span class="m">s</span>KYCRASH</span> · Présentation · Overview</span><span>Scripts · Scripts</span></div><div class="bi" style="margin-bottom:6px"><div class=col><div class="kick">Scripts · Scripts</div><h2>Pourquoi ce script est cité</h2></div><div class="col"><div class="kick" style="color:#5f594d">&nbsp;</div><h2 style="color:#5a5448">Why this script is cited</h2></div></div><div class="bi "><div class="col" lang="fr"><figure><div class="shot"><img src="../img/scripts-fr.png" alt="" style=""></div><figcaption>Script et source fictifs, affichés par la vue Scripts.</figcaption></figure></div><div class="col" lang="en"><figure><div class="shot"><img src="../img/scripts-en.png" alt="" style=""></div><figcaption>A made-up script and source, shown in the Scripts view.</figcaption></figure></div></div><div class="rf"><span>SKYRIM MAC TOOLKIT · v2.3.0</span><b>4</b></div></section>
+<section class="page "><div class="rh"><span><span class="nm"><span class="m">s</span>KYCRASH</span> · Présentation · Overview</span><span>Confidentialité · Privacy</span></div><div class="bi" style="margin-bottom:6px"><div class=col><div class="kick">Confidentialité · Privacy</div><h2>Ce qui sort du Mac</h2></div><div class="col"><div class="kick" style="color:#5f594d">&nbsp;</div><h2 style="color:#5a5448">What leaves your Mac</h2></div></div><div class="bi "><div class="col" lang="fr"><table><tr><th>Quand</th><th>Ce qui est échangé</th></tr><tr><td>Veille de la base (désactivable)</td><td>Lecture de pages publiques (GitHub, Steam, Reddit, SKSE, CodeWeavers), sans compte.</td></tr><tr><td>Assistant Gemini</td><td>Le rapport d'audit et des extraits de logs vont à Google.</td></tr><tr><td>Vérification Jev</td><td>Les conseils de l'assistant et les faits vérifiés vont à TypeSafe.</td></tr><tr><td>Bouton Télécharger de pex</td><td>Le fichier vient de sa release GitHub.</td></tr><tr><td>Mises à jour</td><td>La dernière version est demandée à GitHub.</td></tr></table></div><div class="col" lang="en"><table><tr><th>When</th><th>What is exchanged</th></tr><tr><td>Knowledge updates (can be turned off)</td><td>Public pages are read (GitHub, Steam, Reddit, SKSE, CodeWeavers), no account.</td></tr><tr><td>Gemini assistant</td><td>The audit report and log excerpts go to Google.</td></tr><tr><td>Jev check</td><td>The assistant's tips and the verified facts go to TypeSafe.</td></tr><tr><td>pex Download button</td><td>The file comes from its GitHub release.</td></tr><tr><td>Updates</td><td>GitHub is asked for the latest version.</td></tr></table></div></div><div class="bi "><div class="col" lang="fr"><div class="note">Sans clé et avec la veille désactivée, l'analyse se fait entièrement sur le Mac.</div></div><div class="col" lang="en"><div class="note">With no key and updates turned off, the analysis runs entirely on your Mac.</div></div></div><div class="rf"><span>SKYRIM MAC TOOLKIT · v2.3.0</span><b>5</b></div></section>
+<section class="page "><div class="rh"><span><span class="nm"><span class="m">s</span>KYCRASH</span> · Présentation · Overview</span><span>Installer · Install</span></div><div class="bi" style="margin-bottom:6px"><div class=col><div class="kick">Installer · Install</div><h2>Ce qu'il faut</h2></div><div class="col"><div class="kick" style="color:#5f594d">&nbsp;</div><h2 style="color:#5a5448">What you need</h2></div></div><div class="bi "><div class="col" lang="fr"><div class="stats"><div class="stat"><div class="v">15<small> +</small></div><div class="l">macOS Sequoia ou plus récent</div></div><div class="stat"><div class="v">4</div><div class="l">langues : français, anglais, italien, espagnol</div></div><div class="stat"><div class="v">0<small> €</small></div><div class="l">libre, licence MIT</div></div></div></div><div class="col" lang="en"><div class="stats"><div class="stat"><div class="v">15<small> +</small></div><div class="l">macOS Sequoia or later</div></div><div class="stat"><div class="v">4</div><div class="l">languages: French, English, Italian, Spanish</div></div><div class="stat"><div class="v">0<small> €</small></div><div class="l">free, MIT licence</div></div></div></div></div><div class="bi "><div class="col" lang="fr"><div style="display:flex;gap:9px;margin:5px 0"><span class="serif m" style="font-size:25pt;line-height:.9;min-width:20px">1</span><div>Installez Crash Logger SSE dans le jeu.</div></div><div style="display:flex;gap:9px;margin:5px 0"><span class="serif m" style="font-size:25pt;line-height:.9;min-width:20px">2</span><div>Téléchargez la dernière release sur GitHub et décompressez-la.</div></div><div style="display:flex;gap:9px;margin:5px 0"><span class="serif m" style="font-size:25pt;line-height:.9;min-width:20px">3</span><div>Glissez sKYCRASH.app dans Applications. Un Mac Apple Silicon est nécessaire.</div></div></div><div class="col" lang="en"><div style="display:flex;gap:9px;margin:5px 0"><span class="serif m" style="font-size:25pt;line-height:.9;min-width:20px">1</span><div>Install Crash Logger SSE in the game.</div></div><div style="display:flex;gap:9px;margin:5px 0"><span class="serif m" style="font-size:25pt;line-height:.9;min-width:20px">2</span><div>Download the latest release from GitHub and unzip it.</div></div><div style="display:flex;gap:9px;margin:5px 0"><span class="serif m" style="font-size:25pt;line-height:.9;min-width:20px">3</span><div>Move sKYCRASH.app to Applications. An Apple Silicon Mac is required.</div></div></div></div><div class="bi "><div class="col" lang="fr"><div class="ident"><img src="../../assets/icon.png" alt=""><div class="lead" style="font-size:13pt"><span class="nm"><span class="m">s</span>KYCRASH</span> fait partie du Skyrim Mac Toolkit. Aide : discord.gg/jRS4rvynx6</div></div></div><div class="col" lang="en"><div class="ident"><img src="../../assets/icon.png" alt=""><div class="lead" style="font-size:13pt"><span class="nm"><span class="m">s</span>KYCRASH</span> is part of the Skyrim Mac Toolkit. Help: discord.gg/jRS4rvynx6</div></div></div></div><div class="rf"><span>SKYRIM MAC TOOLKIT · v2.3.0</span><b>6</b></div></section>
+</body></html>
