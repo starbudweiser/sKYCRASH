@@ -20,6 +20,14 @@ public enum Audit {
     static let PLUGIN_RE = Rx(#"\b([A-Za-z0-9_\-. ']+?\.(?:esp|esm|esl))\b"#, i: true)
     static let EXC_RE = Rx(#"\b(EXCEPTION_[A-Z_]+)\b"#)
 
+    /// Catégories affichées (étiquettes « [mémoire] »… et export Markdown) : la clé reste en français, la
+    /// traduction se fait à l'affichage avec L. Listées ici pour que la table de traductions les suive.
+    static let CATEGORY_KEYS = [
+        N_("mémoire"), N_("graphique"), N_("mesh"), N_("animation/physique"), N_("texture"), N_("archive"),
+        N_("navmesh/cellule"), N_("script"), N_("version"), N_("PNJ/acteur"), N_("plateforme"), N_("plugins"),
+        N_("crash"), N_("domaine"), N_("moteur"), N_("pile"), N_("système"),
+    ]
+
     struct Signature { let rx: Rx; let cat: String; let title: String; let advice: String; let weight: Int }
     static let SIGNATURES: [Signature] = [
         Signature(rx: Rx(#"bad_alloc|out of memory|failed to allocate|VirtualAlloc|tbbmalloc|memory manager"#, i: true),

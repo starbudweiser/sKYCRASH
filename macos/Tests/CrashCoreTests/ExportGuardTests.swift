@@ -103,6 +103,21 @@ final class ExportTests: TempDirCase {
     }
 }
 
+/// Les étiquettes de catégorie (« [mémoire] », « [animation/physique] ») sont traduites, et l'export retrouve la clé française.
+final class TagTranslationTests: TempDirCase {
+    func testCategoryTagsAreTranslatedAndReversible() {
+        let tags = Audit.SIGNATURES.map(\.cat) + ["plateforme", "plugins"]
+        for tag in tags {
+            XCTAssertNotNil(I18n.translation(tag), "catégorie sans traduction : \(tag)")
+            for lang in ["en", "it", "es"] {
+                I18n.setLang(lang)
+                XCTAssertEqual(ExportEvents.frTag(L(tag)), tag, "\(lang) : \(L(tag))")
+            }
+            I18n.setLang("fr")
+        }
+    }
+}
+
 final class GuardTests: TempDirCase {
     func facts() -> Inventory {
         var f = Inventory()

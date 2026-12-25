@@ -3098,5 +3098,105 @@
   "Audit",
   "Audit",
   "Auditoría"
+ ],
+ "mémoire": [
+  "memory",
+  "memoria",
+  "memoria"
+ ],
+ "graphique": [
+  "graphics",
+  "grafica",
+  "gráficos"
+ ],
+ "mesh": [
+  "mesh",
+  "mesh",
+  "mesh"
+ ],
+ "animation/physique": [
+  "animation/physics",
+  "animazione/fisica",
+  "animación/física"
+ ],
+ "texture": [
+  "texture",
+  "texture",
+  "textura"
+ ],
+ "archive": [
+  "archive",
+  "archivio",
+  "archivo"
+ ],
+ "navmesh/cellule": [
+  "navmesh/cell",
+  "navmesh/cella",
+  "navmesh/celda"
+ ],
+ "script": [
+  "script",
+  "script",
+  "script"
+ ],
+ "version": [
+  "version",
+  "versione",
+  "versión"
+ ],
+ "PNJ/acteur": [
+  "NPC/actor",
+  "PNG/attore",
+  "PNJ/actor"
+ ],
+ "plateforme": [
+  "platform",
+  "piattaforma",
+  "plataforma"
+ ],
+ "plugins": [
+  "plugins",
+  "plugin",
+  "plugins"
+ ],
+ "crash": [
+  "crash",
+  "crash",
+  "crash"
+ ],
+ "domaine": [
+  "domain",
+  "ambito",
+  "ámbito"
+ ],
+ "moteur": [
+  "engine",
+  "motore",
+  "motor"
+ ],
+ "pile": [
+  "stack",
+  "stack",
+  "pila"
+ ],
+ "système": [
+  "system",
+  "sistema",
+  "sistema"
+ ],
+ "Archiver {n} rapport de plantage ?": [
+  "Archive {n} crash report?",
+  "Archiviare {n} rapporto di crash?",
+  "¿Archivar {n} informe de cierre?"
+ ],
+ "Archiver {n} rapports de plantage ?": [
+  "Archive {n} crash reports?",
+  "Archiviare {n} rapporti di crash?",
+  "¿Archivar {n} informes de cierre?"
+ ],
+ "Archiver": [
+  "Archive",
+  "Archivia",
+  "Archivar"
  ]
 }

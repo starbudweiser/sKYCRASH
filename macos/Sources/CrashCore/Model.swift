@@ -168,7 +168,7 @@ public final class AuditReport {
         }
         out.append(L("## Constats"))
         for f in findings.stableSorted(by: { $0.severity > $1.severity }) {
-            out.append("- [\(sevLabel(f.severity))] (\(f.category)) \(f.title) — \(f.source)")
+            out.append("- [\(sevLabel(f.severity))] (\(L(f.category))) \(f.title) — \(f.source)")
             if !f.detail.isEmpty { out.append("    \(f.detail)") }
             for e in f.evidence.prefix(3) { out.append("    > \(e)") }
             if !f.suggestion.isEmpty { out.append(L("    Piste : {tip}", ["tip": f.suggestion])) }
