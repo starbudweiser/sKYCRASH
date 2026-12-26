@@ -2,6 +2,16 @@
 
 Notes de version / release notes (EN + FR). Translations in IT and ES: see the Nexus Mods page.
 
+## 2.3.1
+
+**English**
+
+- Categories are translated and the mORTEX export is correct in every language. Purging is described as archiving.
+
+**Français**
+
+- Catégories traduites et export mORTEX correct quelle que soit la langue. La purge est décrite comme un archivage.
+
 ## 2.3.0
 
 **English**
